@@ -1,0 +1,191 @@
+/* Dewasite Web Design — main.js */
+(function () {
+  'use strict';
+
+  // ====== KONFIGURASI ======
+  // Ganti nomor WhatsApp di sini (format internasional tanpa + dan spasi).
+  var WA_NUMBER = '6281339545689';
+
+  var doc = document.documentElement;
+  doc.classList.add('js');
+
+  var $ = function (s, c) { return (c || document).querySelector(s); };
+  var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
+
+  // Sinkronkan semua link WhatsApp dengan WA_NUMBER
+  $$('a[data-wa]').forEach(function (a) {
+    a.href = a.href.replace(/wa\.me\/\d+/, 'wa.me/' + WA_NUMBER);
+  });
+
+  // Tahun di footer
+  var y = $('#year'); if (y) y.textContent = new Date().getFullYear();
+
+  // ====== Header & navigasi ======
+  var header = $('.site-header');
+  var onScroll = function () { header.classList.toggle('is-scrolled', window.scrollY > 24); };
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  var toggle = $('#navToggle');
+  var setNav = function (open) {
+    document.body.classList.toggle('nav-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Tutup menu' : 'Buka menu');
+  };
+  toggle.addEventListener('click', function () { setNav(!document.body.classList.contains('nav-open')); });
+  $$('#mainNav a').forEach(function (a) { a.addEventListener('click', function () { setNav(false); }); });
+
+  // Tandai menu aktif sesuai section
+  var navLinks = $$('#mainNav a[href^="#"]');
+  if ('IntersectionObserver' in window) {
+    var secObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        navLinks.forEach(function (l) { l.classList.toggle('is-active', l.getAttribute('href') === '#' + e.target.id); });
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    navLinks.forEach(function (l) { var s = $(l.getAttribute('href')); if (s) secObs.observe(s); });
+  }
+
+  // ====== Reveal saat scroll ======
+  var reveals = $$('.reveal');
+  if ('IntersectionObserver' in window) {
+    var revObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('is-in'); revObs.unobserve(e.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    reveals.forEach(function (el, i) {
+      var parent = el.parentElement;
+      var sibs = parent ? $$(':scope > .reveal', parent) : [];
+      var idx = sibs.indexOf(el);
+      if (idx > 0) el.style.transitionDelay = Math.min(idx * 70, 420) + 'ms';
+      revObs.observe(el);
+    });
+  } else {
+    reveals.forEach(function (el) { el.classList.add('is-in'); });
+  }
+
+  // ====== Counter statistik ======
+  var counters = $$('[data-count]');
+  var runCounter = function (el) {
+    var target = +el.dataset.count, suffix = el.dataset.suffix || '', t0 = null;
+    var step = function (t) {
+      if (!t0) t0 = t;
+      var p = Math.min((t - t0) / 1400, 1), v = Math.round(target * (1 - Math.pow(1 - p, 3)));
+      el.textContent = v + (p === 1 ? suffix : '');
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var cObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { runCounter(e.target); cObs.unobserve(e.target); } });
+    });
+    counters.forEach(function (c) { cObs.observe(c); });
+  }
+
+  // ====== Filter portofolio ======
+  var filters = $$('.filter');
+  var cards = $$('.work-card');
+  filters.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var f = btn.dataset.filter;
+      filters.forEach(function (b) {
+        var on = b === btn;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-selected', String(on));
+      });
+      cards.forEach(function (c) {
+        var show = c.dataset.cat === 'cta' ? f === 'all' : (f === 'all' || c.dataset.cat === f);
+        c.classList.toggle('is-hidden', !show);
+        if (show) c.classList.add('is-in');
+      });
+    });
+  });
+
+  // ====== Modal pratinjau langsung ======
+  var modal = $('#preview');
+  var frameWrap = $('#previewFrame');
+  var iframe = $('#previewIframe');
+  var titleEl = $('#previewTitle');
+  var openLink = $('#previewOpen');
+  var lastFocus = null;
+
+  var setDevice = function (d) {
+    frameWrap.dataset.device = d;
+    $$('.preview-devices button').forEach(function (b) { b.classList.toggle('is-active', b.dataset.device === d); });
+  };
+
+  var openPreview = function (card) {
+    var slug = card.dataset.slug;
+    var url = 'portfolio/' + slug + '/index.html';
+    lastFocus = document.activeElement;
+    titleEl.textContent = card.dataset.title || slug;
+    openLink.href = url;
+    frameWrap.classList.remove('is-loaded');
+    iframe.src = url;
+    setDevice(window.innerWidth < 700 ? 'mobile' : 'desktop');
+    modal.hidden = false;
+    document.body.classList.add('no-scroll');
+    $('.preview-close', modal).focus();
+  };
+
+  var closePreview = function () {
+    modal.hidden = true;
+    document.body.classList.remove('no-scroll');
+    iframe.src = 'about:blank';
+    if (lastFocus) lastFocus.focus();
+  };
+
+  iframe.addEventListener('load', function () {
+    if (iframe.src !== 'about:blank') frameWrap.classList.add('is-loaded');
+  });
+
+  $$('[data-preview]').forEach(function (el) {
+    el.addEventListener('click', function () { openPreview(el.closest('.work-card')); });
+  });
+  $$('[data-close]', modal).forEach(function (el) { el.addEventListener('click', closePreview); });
+  $$('.preview-devices button').forEach(function (b) {
+    b.addEventListener('click', function () { setDevice(b.dataset.device); });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (modal.hidden) return;
+    if (e.key === 'Escape') closePreview();
+    if (e.key === 'Tab') {
+      var f = $$('button, a[href]', $('.preview-toolbar', modal)).filter(function (x) { return x.offsetParent !== null; });
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+
+  // ====== Form kontak -> WhatsApp ======
+  var form = $('#contactForm');
+  if (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var nama = form.nama.value.trim();
+      if (!nama) {
+        form.nama.classList.add('is-invalid');
+        form.nama.focus();
+        return;
+      }
+      form.nama.classList.remove('is-invalid');
+      var paket = (form.querySelector('input[name="paket"]:checked') || {}).value || '-';
+      var lines = [
+        'Halo Dewasite Web Design! 👋',
+        '',
+        '*Nama:* ' + nama,
+        '*Bisnis:* ' + (form.bisnis.value.trim() || '-'),
+        '*Jenis website:* ' + form.jenis.value,
+        '*Paket:* ' + paket
+      ];
+      var pesan = form.pesan.value.trim();
+      if (pesan) lines.push('', '*Pesan:*', pesan);
+      window.open('https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
+    });
+    form.nama.addEventListener('input', function () { form.nama.classList.remove('is-invalid'); });
+  }
+})();

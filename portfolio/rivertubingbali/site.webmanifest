@@ -1,0 +1,17 @@
+{
+  "name": "RTB River Tubing Bali",
+  "short_name": "RTB Tubing Bali",
+  "description": "3.8 km Class III river tubing adventure on the Pakerisan River, Tampaksiring, Bali.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f7f4ec",
+  "theme_color": "#0f2e24",
+  "icons": [
+    {
+      "src": "/assets/img/logo.webp",
+      "sizes": "512x512",
+      "type": "image/webp",
+      "purpose": "any"
+    }
+  ]
+}

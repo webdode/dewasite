@@ -1,0 +1,33 @@
+# Dewasite Web Design
+
+> Jasa pembuatan website profesional berbasis di Bali, Indonesia. Membuat website cepat, mobile-friendly, SEO-ready, dan bilingual (Inggris–Indonesia) untuk usaha tour & aktivitas, homestay, kafe, galeri seni, serta aplikasi web bisnis yang terhubung ke WhatsApp dan Google Sheets.
+
+- Website: https://www.dewasite.com/
+- WhatsApp: +62 813-3954-5689
+- Email: hello@dewasite.com
+- Area layanan: Bali dan seluruh Indonesia
+
+## Layanan
+- Website tour & aktivitas (paket, harga, booking WhatsApp/Google Sheets, package builder)
+- Website homestay, villa & kafe (kamar, menu, order online, Google Maps)
+- Website galeri, katalog & brand
+- Aplikasi web bisnis (kasir/POS, pre-order, pencatatan penjualan di Google Sheets)
+- SEO teknis, Google Business Profile, schema, hreflang, llms.txt
+- Redesign website lama
+- Biaya perpanjangan tahunan ringan sekitar Rp 500 rb/tahun (tanpa biaya bulanan)
+
+## Paket (harga mulai)
+- Starter: Rp 750 rb (diskon 50% dari Rp 1,5 juta) — landing page 1 halaman
+- Bisnis: Rp 1,75 juta (diskon 50% dari Rp 3,5 juta) — hingga 8 halaman, bilingual, booking, SEO teknis
+- Pro / Custom: Rp 7,5 juta — halaman tak terbatas, blog, aplikasi web
+
+## Portofolio
+- [Gekko Tubing Bali](https://www.gekkotubing.com/): river tubing Sungai Pakerisan, Tampaksiring — 17 halaman, bilingual, package builder
+- [Dewa Bike Tour](https://www.dewabike.com/): tur sepeda Ubud & Kintamani — 70 halaman, bilingual, blog
+- [Bali River Adventure](https://www.baliriveradventure.com/): tubing, rafting, ATV, cycling & trekking — booking ke Google Sheets
+- [RTB River Tubing Bali](https://www.rivertubingbali.id/): river tubing Pakerisan — booking WhatsApp
+- [Suteja Wood Art](https://www.sutejawoodart.com/): galeri ukir kayu Bali, Mas Ubud — 16 halaman
+- [EKA MAS Home Stay](https://www.dewasite.com/portfolio/eka-mas-homestay/): guest house di Desa Mas, Ubud — bilingual
+- [Waffleman Legian](https://www.dewasite.com/portfolio/waffleman/): kafe waffle & meja info tur — order & booking ke Google Sheets
+- [Aplikasi Kasir Toko Ecer & Grosir](https://www.dewasite.com/portfolio/toko-kasir-app/): POS offline-first dengan Google Sheets
+- [Batlantas – Sistem PO Kaos](https://www.dewasite.com/portfolio/batlantas-kaos/): pre-order kaos club motor dengan Google Sheets

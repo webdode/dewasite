@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 132 44" role="img" aria-label="GEKKO Tubing Bali">
+  <rect width="132" height="44" rx="10" fill="#293D94"/>
+  <rect x="4" y="4" width="124" height="36" rx="8" fill="#FF4522"/>
+  <text x="66" y="31" text-anchor="middle" font-family="Impact, 'Arial Black', sans-serif" font-weight="900" font-size="26" letter-spacing="3" fill="#293D94">GEKKO</text>
+  <line x1="25" y1="8" x2="25" y2="36" stroke="#FF4522" stroke-width="2.2"/>
+  <line x1="50" y1="8" x2="50" y2="36" stroke="#FF4522" stroke-width="2.2"/>
+  <line x1="74" y1="8" x2="74" y2="36" stroke="#FF4522" stroke-width="2.2"/>
+  <line x1="97" y1="8" x2="97" y2="36" stroke="#FF4522" stroke-width="2.2"/>
+</svg>

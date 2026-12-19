@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu — Waffleman Legian | Sweet &amp; Savory Waffles, Gelato, Drinks</title>
+  <meta name="description" content="Full Waffleman Legian menu: sweet & savory Belgian waffles, toppings, Italian gelato and drinks. Order for dine-in, takeaway or hotel delivery in Legian, Kuta & Seminyak.">
+  <meta name="theme-color" content="#2A2522">
+  <link rel="icon" type="image/png" href="https://cdn4.take.app/42757583-f71c-40bb-b30b-fc52ee580dd6.png?width=128">
+  <link rel="shortcut icon" type="image/png" href="https://cdn4.take.app/42757583-f71c-40bb-b30b-fc52ee580dd6.png?width=128">
+  <link rel="apple-touch-icon" href="https://cdn4.take.app/42757583-f71c-40bb-b30b-fc52ee580dd6.png?width=256">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.add("js");</script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+  <script src="js/components.js" defer></script>
+  <script src="js/order-handler.js" defer></script>
+  <script src="js/main.js" defer></script>
+<meta name="robots" content="noindex, follow">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main>
+    <section class="page-hero">
+      <img src="https://images.unsplash.com/photo-1459789034005-ba29c5783491?auto=format&fit=crop&w=1600&q=65" alt="" aria-hidden="true">
+      <div class="container">
+        <span class="eyebrow"><i data-lucide="utensils"></i> Our Menu</span>
+        <h1>Fresh from the waffle iron</h1>
+        <p>Pick your favourites, tap <b>Add to Order</b>, then confirm via WhatsApp or Email. Prices in Indonesian Rupiah, incl. tax.</p>
+      </div>
+    </section>
+
+    <nav class="menu-nav" aria-label="Menu categories">
+      <div class="container menu-nav__inner">
+        <a href="#design-your-own" class="chip is-active"><i data-lucide="wand-sparkles"></i> Design Your Own</a>
+        <a href="#waffle-stick" class="chip"><i data-lucide="candy"></i> Waffle Stick</a>
+        <a href="#semi-round" class="chip"><i data-lucide="cake-slice"></i> Classic Semi Round</a>
+        <a href="#special" class="chip"><i data-lucide="gift"></i> Special Item</a>
+        <a href="#toppings" class="chip"><i data-lucide="sparkles"></i> Toppings</a>
+        <a href="#gelato" class="chip"><i data-lucide="ice-cream-cone"></i> Gelato</a>
+        <a href="#drinks" class="chip"><i data-lucide="coffee"></i> Drinks</a>
+      </div>
+    </nav>
+
+    <div class="container" style="padding-bottom:80px">
+
+      <!-- DESIGN YOUR OWN WAFFLE -->
+      <section class="menu-section" id="design-your-own">
+        <div class="menu-section__head">
+          <h2><i data-lucide="wand-sparkles"></i> Design Your Own Waffle</h2>
+          <p>Your waffle, your way — pick your base and load it up with your favourite spreads &amp; toppings.</p>
+        </div>
+        <div class="grid grid--cards">
+          <article class="card">
+            <div class="card__media"><img src="https://cdn4.take.app/26c6449a-61c9-4a28-a07e-74ab5e9d7370.jpg?width=800" alt="Custom Belgian Waffle Stick" loading="lazy" width="700" height="525"></div>
+            <div class="card__body">
+              <div class="card__head"><h3>Waffle Stick (Base)</h3><span class="price">Rp 25K</span></div>
+              <p>Design your own Belgian Waffle Stick — add your favourite spreads and toppings from Extra Toppings below.</p>
+              <div class="card__foot"><span class="rating"><i data-lucide="star"></i> 4.9</span><button class="btn btn--add" data-add-to-cart data-id="dyo-stick" data-name="Design Your Own Waffle Stick" data-price="25000"><i data-lucide="plus"></i> Add to Order</button></div>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card__media"><img src="https://cdn4.take.app/2346d4be-2c52-4e4f-a62a-8ee5dc8358e5.jpg?width=800" alt="Custom Classic Semi Round Waffle" loading="lazy" width="700" height="525"></div>
+            <div class="card__body">
+              <div class="card__head"><h3>Semi Round Waffle (Base)</h3><span class="price">Rp 28K</span></div>
+              <p>Design your own Classic Semi Round waffle, load them up with our wide range of delicious spreads and toppings.</p>
+              <div class="card__foot"><span class="rating"><i data-lucide="star"></i> 4.9</span><button class="btn btn--add" data-add-to-cart data-id="dyo-semi-round" data-name="Design Your Own Semi Round Waffle" data-price="28000"><i data-lucide="plus"></i> Add to Order</button></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- WAFFLE STICK -->
+      <section class="menu-section" id="waffle-stick">
+        <div class="menu-section__head">
+          <h2><i data-lucide="candy"></i> Waffle Stick</h2>
+          <p>Delicious homemade Belgian waffles on a stick — easy to hold, loaded with spreads.</p>
+        </div>
+        <div class="grid grid--cards">
+          <article class="card">
+            <div class="card__media"><img src="https://cdn4.take.app/2fbeae5c-d130-497a-9707-651eede3f16b.jpg?width=800" alt="Sweet Zebra Waffle Stick" loading="lazy" width="700" height="525"><span class="card__tag card__tag--honey">Best Seller</span></div>
+            <div class="card__body">
+              <div class="card__head"><h3>Sweet Zebra</h3><span class="price">Rp 35K</span></div>
+              <p>Delicious homemade Belgian waffle on a stick loaded with white chocolate sauce and rich dark chocolate.</p>
+              <div class="card__foot"><span class="rating"><i data-lucide="star"></i> 4.8</span><button class="btn btn--add" data-add-to-cart data-id="ws-sweet-zebra" data-name="Sweet Zebra" data-price="35000"><i data-lucide="plus"></i> Add to Order</button></div>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card__media"><img src="https://cdn4.take.app/a467cc83-f67e-468d-b3e9-5a74e7707ece.jpg?width=800" alt="Nutella Marshmallow Waffle Stick" loading="lazy" width="700" height="525"></div>
+            <div class="card__body">
+              <div class="card__head"><h3>Nutella Marshmallow</h3><span class="price">Rp 45K</span></div>
+              <p>Delicious homemade Belgian waffle on stick loaded with the legendary Nutella spread topped with soft marshmallows.</p>
+              <div class="card__foot"><span class="rating"><i data-lucide="star"></i> 4.9</span><button class="btn btn--add" data-add-to-cart data-id="ws-nutella-marshmallow" data-name="Nutella Marshmallow" data-price="45000"><i data-lucide="plus"></i> Add to Order</button></div>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card__media"><img src="https://cdn4.take.app/c23b12d6-6f7b-49ca-8046-6c4f4cc6d868.jpg?width=800" alt="Double Biscoff Stick" loading="lazy" width="700" height="525"><span class="card__tag card__tag--honey">Best Seller</span></div>
+            <div class="card__body">
+              <div class="card__head"><h3>Double Biscoff Stick</h3><span class="price">Rp 48K</span></div>
+              <p>Delicious Belgian waffle stick paired with double treat of Lotus Biscoff spread and crunchy Biscoff biscuits.</p>
+              <div class="card__foot"><span class="rating"><i data-lucide="star"></i> 4.9</span><button class="btn btn--add" data-add-to-cart data-id="ws-double-biscoff" data-name="Double Biscoff Stick" data-price="48000"><i data-lucide="plus"></i> Add to Order</button></div>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card__media"><img src="https://cdn4.take.app/227d1119-6a1e-4ccd-9f15-94e3f90f3ef5.jpg?width=800" alt="Peanutella Waffle Stick" loading="lazy" width="700" height="525"></div>
+            <div class="card__body">
+              <div class="card__head"><h3>Peanutella</h3><span class="price">Rp 39K</span></div>
+              <p>Delicious Belgian waffle stick smeared with crunchy peanut butter and yummy Nutella — trust us, it's addictive.</p>
+              <div class="card__foot"><span class="rating"><i data-lucide="star"></i> 4.8</span><button class="btn btn--add" data-add-to-cart data-id="ws-peanutella" data-name="Peanutella" data-price="39000"><i data-lucide="plus"></i> Add to Order</button></div>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card__media"><img src="https://cdn4.take.app/26c6449a-61c9-4a28-a07e-74ab5e9d7370.jpg?width=800" alt="Choco Nutty Waffle Stick" loading="lazy" width="700" height="525"></div>
+            <div class="card__body">
+              <div class="card__head"><h3>Choco Nutty</h3><span class="price">Rp 40K</span></div>
+              <p>Delicious Belgian waffle stick loaded with crunchy peanut butter and delicious chocolate chips topping.</p>
+              <div class="card__foot"><span class="rating"><i data-lucide="star"></i> 4.8</span><button class="btn btn--add" data-add-to-cart data-id="ws-choco-nutty" data-name="Choco Nutty" data-price="40000"><i data-lucide="plus"></i> Add to Order</button></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- CLASSIC SEMI ROUND WAFFLE -->
+      <section class="menu-section" id="semi-round">
+        <div class="menu-section__head">
+          <h2><i data-lucide="cake-slice"></i> Classic Semi Round Waffle</h2>
+          <p>Our signature homemade semi-round Belgian waffles with generous gourmet toppings.</p>
+        </div>
+        <div class="grid grid--cards">
+          <article class="card">
+            <div class="card__media"><img src="https://cdn4.take.app/ca42388d-192f-4a30-bf08-7aec19658a91.jpg?width=800" alt="Classic Nutella Strawberry" loading="lazy" width="700" height="525"><span class="card__tag card__tag--honey">#1 Pick</span></div>
+            <div class="card__body">
+              <div class="card__head"><h3>Classic Nutella Strawberry</h3><span class="price">Rp 58K</span></div>
+              <p>Classic Semi Round waffle loaded with legendary Nutella spread and fresh hand-picked Bedugul strawberries.</p>
+              <div class="card__foot"><span class="rating"><i data-lucide="star"></i> 4.9</span><button class="btn btn--add" data-add-to-cart data-id="sr-nutella-strawberry" data-name="Classic Nutella Strawberry" data-price="58000"><i data-lucide="plus"></i> Add to Order</button></div>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card__media"><img src="https://cdn4.take.app/c23b12d6-6f7b-49ca-8046-6c4f4cc6d868.jpg?width=800" alt="Classic Double Biscoff" loading="lazy" width="700" height="525"></div>
+            <div class="card__body">
+              <div class="card__head"><h3>Classic Double Biscoff</h3><span class="price">Rp 54K</span></div>
+              <p>Classic Semi Round waffle paired with double treat of Lotus Biscoff spread and crunchy biscuits.</p>
+              <div class="card__foot"><span class="rating"><i data-lucide="star"></i> 4.9</span><button class="btn btn--add" data-add-to-cart data-id="sr-double-biscoff" data-name="Classic Double Biscoff" data-price="54000"><i data-lucide="plus"></i> Add to Order</button></div>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card__media"><img src="https://cdn4.take.app/2346d4be-2c52-4e4f-a62a-8ee5dc8358e5.jpg?width=800" alt="Classic Smartie Confetti" loading="lazy" width="700" height="525"></div>
+            <div class="card__body">
+              <div class="card__head"><h3>Classic Smartie Confetti</h3><span class="price">Rp 44K</span></div>
+              <p>Classic Semi Round waffle coupled with sweet white chocolate and topped with colorful Cha Cha chocolate.</p>
+              <div class="card__foot"><span class="rating"><i data-lucide="star"></i> 4.8</span><button class="btn btn--add" data-add-to-cart data-id="sr-smartie-confetti" data-name="Classic Smartie Confetti" data-price="44000"><i data-lucide="plus"></i> Add to Order</button></div>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card__media"><img src="https://cdn4.take.app/ca42388d-192f-4a30-bf08-7aec19658a91.jpg?width=800" alt="Banana Double Biscoff" loading="lazy" width="700" height="525"></div>
+            <div class="card__body">
+              <div class="card__head"><h3>Banana Double Biscoff</h3><span class="price">Rp 60K</span></div>
+              <p>Classic Semi Round Waffle topped with Lotus Biscoff spread, Biscoff biscuits, and freshly sliced banana.</p>
+              <div class="card__foot"><span class="rating"><i data-lucide="star"></i> 4.9</span><button class="btn btn--add" data-add-to-cart data-id="sr-banana-biscoff" data-name="Banana Double Biscoff" data-price="60000"><i data-lucide="plus"></i> Add to Order</button></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- SPECIAL ITEM -->
+      <section class="menu-section" id="special">
+        <div class="menu-section__head">
+          <h2><i data-lucide="gift"></i> Special Item</h2>
+          <p>Celebrating or sharing with friends in Bali? Grab our party box.</p>
+        </div>
+        <div class="grid grid--cards">
+          <article class="card">
+            <div class="card__media"><img src="https://cdn3.take.app/media/cmr4b5fkl00000ai74fvqhquz.jpeg?width=800" alt="Waffleman Party Pack" loading="lazy" width="700" height="525"><span class="card__tag card__tag--green">Sharing Box</span></div>
+            <div class="card__body">
+              <div class="card__head"><h3>Party Pack</h3><span class="price">Rp 190K</span></div>
+              <p>The Party Pack is made especially for those moments when you want to share or celebrate special occasions.</p>
+              <div class="card__foot"><span class="rating"><i data-lucide="star"></i> 4.9</span><button class="btn btn--add" data-add-to-cart data-id="sp-party-pack" data-name="Party Pack" data-price="190000"><i data-lucide="plus"></i> Add to Order</button></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- TOPPINGS -->
+      <section class="menu-section" id="toppings">
+        <div class="menu-section__head">
+          <h2><i data-lucide="sparkles"></i> Extra Toppings</h2>
+          <p>Make it yours — add as many as you like.</p>
+        </div>
+        <div class="list-menu">
+          <div class="list-item"><span class="list-item__icon"><i data-lucide="cookie"></i></span><div class="list-item__info"><h3>Nutella</h3><p>Generous drizzle</p></div><span class="price">Rp 12K</span><button class="icon-add" data-add-to-cart data-id="tp-nutella" data-name="Extra Nutella" data-price="12000" aria-label="Add Extra Nutella"><i data-lucide="plus"></i></button></div>
+          <div class="list-item"><span class="list-item__icon"><i data-lucide="cherry"></i></span><div class="list-item__info"><h3>Fresh Strawberries</h3><p>Local highland berries</p></div><span class="price">Rp 12K</span><button class="icon-add" data-add-to-cart data-id="tp-strawberry" data-name="Extra Fresh Strawberries" data-price="12000" aria-label="Add Fresh Strawberries"><i data-lucide="plus"></i></button></div>
+          <div class="list-item"><span class="list-item__icon"><i data-lucide="banana"></i></span><div class="list-item__info"><h3>Banana</h3><p>Fresh or caramelised</p></div><span class="price">Rp 8K</span><button class="icon-add" data-add-to-cart data-id="tp-banana" data-name="Extra Banana" data-price="8000" aria-label="Add Banana"><i data-lucide="plus"></i></button></div>
+          <div class="list-item"><span class="list-item__icon"><i data-lucide="cloud"></i></span><div class="list-item__info"><h3>Whipped Cream</h3><p>Vanilla Chantilly</p></div><span class="price">Rp 8K</span><button class="icon-add" data-add-to-cart data-id="tp-cream" data-name="Extra Whipped Cream" data-price="8000" aria-label="Add Whipped Cream"><i data-lucide="plus"></i></button></div>
+          <div class="list-item"><span class="list-item__icon"><i data-lucide="ice-cream-cone"></i></span><div class="list-item__info"><h3>Scoop of Gelato</h3><p>Any flavour</p></div><span class="price">Rp 18K</span><button class="icon-add" data-add-to-cart data-id="tp-gelato" data-name="Extra Gelato Scoop" data-price="18000" aria-label="Add Gelato Scoop"><i data-lucide="plus"></i></button></div>
+          <div class="list-item"><span class="list-item__icon"><i data-lucide="droplet"></i></span><div class="list-item__info"><h3>Maple Syrup</h3><p>Canadian pure maple</p></div><span class="price">Rp 8K</span><button class="icon-add" data-add-to-cart data-id="tp-maple" data-name="Extra Maple Syrup" data-price="8000" aria-label="Add Maple Syrup"><i data-lucide="plus"></i></button></div>
+          <div class="list-item"><span class="list-item__icon"><i data-lucide="beef"></i></span><div class="list-item__info"><h3>Crispy Beef Bacon</h3><p>Smoky &amp; crunchy</p></div><span class="price">Rp 15K</span><button class="icon-add" data-add-to-cart data-id="tp-bacon" data-name="Extra Crispy Beef Bacon" data-price="15000" aria-label="Add Beef Bacon"><i data-lucide="plus"></i></button></div>
+          <div class="list-item"><span class="list-item__icon"><i data-lucide="egg"></i></span><div class="list-item__info"><h3>Fried Egg</h3><p>Sunny side up</p></div><span class="price">Rp 8K</span><button class="icon-add" data-add-to-cart data-id="tp-egg" data-name="Extra Fried Egg" data-price="8000" aria-label="Add Fried Egg"><i data-lucide="plus"></i></button></div>
+        </div>
+      </section>
+
+      <!-- GELATO -->
+      <section class="menu-section" id="gelato">
+        <div class="menu-section__head">
+          <h2><i data-lucide="ice-cream-cone"></i> Italian Gelato</h2>
+          <p>Churned daily in small batches with tropical Indonesian fruit.</p>
+        </div>
+        <div class="list-menu">
+          <div class="list-item"><span class="list-item__icon"><i data-lucide="ice-cream-cone"></i></span><div class="list-item__info"><h3>Single Scoop</h3><p>Cup or cone · choose your flavour in notes</p></div><span class="price">Rp 30K</span><button class="icon-add" data-add-to-cart data-id="gl-single" data-name="Gelato Single Scoop" data-price="30000" aria-label="Add Single Scoop"><i data-lucide="plus"></i></button></div>
+          <div class="list-item"><span class="list-item__icon"><i data-lucide="ice-cream-cone"></i></span><div class="list-item__info"><h3>Double Scoop</h3><p>Mix any two flavours</p></div><span class="price">Rp 50K</span><button class="icon-add" data-add-to-cart data-id="gl-double" data-name="Gelato Double Scoop" data-price="50000" aria-label="Add Double Scoop"><i data-lucide="plus"></i></button></div>
+          <div class="list-item"><span class="list-item__icon"><i data-lucide="ice-cream-bowl"></i></span><div class="list-item__info"><h3>Waffle Gelato Sundae</h3><p>Mini waffle, 2 scoops, sauce &amp; nuts</p></div><span class="price">Rp 68K</span><button class="icon-add" data-add-to-cart data-id="gl-sundae" data-name="Waffle Gelato Sundae" data-price="68000" aria-label="Add Waffle Gelato Sundae"><i data-lucide="plus"></i></button></div>
+          <div class="list-item"><span class="list-item__icon"><i data-lucide="coffee"></i></span><div class="list-item__info"><h3>Affogato</h3><p>Vanilla gelato drowned in espresso</p></div><span class="price">Rp 45K</span><button class="icon-add" data-add-to-cart data-id="gl-affogato" data-name="Affogato" data-price="45000" aria-label="Add Affogato"><i data-lucide="plus"></i></button></div>
+          <div class="list-item"><span class="list-item__icon"><i data-lucide="citrus"></i></span><div class="list-item__info"><h3>Mango Sorbet</h3><p>Dairy-free · vegan</p></div><span class="price">Rp 30K</span><button class="icon-add" data-add-to-cart data-id="gl-mango" data-name="Mango Sorbet" data-price="30000" aria-label="Add Mango Sorbet"><i data-lucide="plus"></i></button></div>
+          <div class="list-item"><span class="list-item__icon"><i data-lucide="palmtree"></i></span><div class="list-item__info"><h3>Coconut &amp; Gula Aren</h3><p>Bali coconut with palm sugar swirl</p></div><span class="price">Rp 32K</span><button class="icon-add" data-add-to-cart data-id="gl-coconut" data-name="Coconut Gula Aren Gelato" data-price="32000" aria-label="Add Coconut Gelato"><i data-lucide="plus"></i></button></div>
+        </div>
+        <p class="field__hint" style="margin-top:14px"><i data-lucide="info"></i> Flavours today: Vanilla Bean, Belgian Chocolate, Pistachio, Strawberry, Coconut, Mango Sorbet, Salted Caramel.</p>
+      </section>
+
+      <!-- DRINKS -->
+      <section class="menu-section" id="drinks">
+        <div class="menu-section__head">
+          <h2><i data-lucide="coffee"></i> Drinks</h2>
+          <p>Bali-grown coffee, fresh juices &amp; tropical refreshers.</p>
+        </div>
+        <div class="list-menu">
+          <div class="list-item"><span class="list-item__icon"><i data-lucide="coffee"></i></span><div class="list-item__info"><h3>Cappuccino</h3><p>Kintamani arabica</p></div><span class="price">Rp 32K</span><button class="icon-add" data-add-to-cart data-id="dr-cappuccino" data-name="Cappuccino" data-price="32000" aria-label="Add Cappuccino"><i data-lucide="plus"></i></button></div>
+          <div class="list-item"><span class="list-item__icon"><i data-lucide="cup-soda"></i></span><div class="list-item__info"><h3>Iced Palm Sugar Latte</h3><p>Es kopi susu gula aren</p></div><span class="price">Rp 35K</span><button class="icon-add" data-add-to-cart data-id="dr-iced-latte" data-name="Iced Palm Sugar Latte" data-price="35000" aria-label="Add Iced Palm Sugar Latte"><i data-lucide="plus"></i></button></div>
+          <div class="list-item"><span class="list-item__icon"><i data-lucide="coffee"></i></span><div class="list-item__info"><h3>Kopi Bali Tubruk</h3><p>Traditional Balinese black coffee</p></div><span class="price">Rp 25K</span><button class="icon-add" data-add-to-cart data-id="dr-tubruk" data-name="Kopi Bali Tubruk" data-price="25000" aria-label="Add Kopi Bali"><i data-lucide="plus"></i></button></div>
+          <div class="list-item"><span class="list-item__icon"><i data-lucide="leaf"></i></span><div class="list-item__info"><h3>Iced Matcha Latte</h3><p>Ceremonial-grade matcha</p></div><span class="price">Rp 38K</span><button class="icon-add" data-add-to-cart data-id="dr-matcha" data-name="Iced Matcha Latte" data-price="38000" aria-label="Add Iced Matcha Latte"><i data-lucide="plus"></i></button></div>
+          <div class="list-item"><span class="list-item__icon"><i data-lucide="palmtree"></i></span><div class="list-item__info"><h3>Fresh Young Coconut</h3><p>Served in the shell</p></div><span class="price">Rp 30K</span><button class="icon-add" data-add-to-cart data-id="dr-coconut" data-name="Fresh Young Coconut" data-price="30000" aria-label="Add Fresh Coconut"><i data-lucide="plus"></i></button></div>
+          <div class="list-item"><span class="list-item__icon"><i data-lucide="citrus"></i></span><div class="list-item__info"><h3>Mango Passion Smoothie</h3><p>Mango, passion fruit &amp; yoghurt</p></div><span class="price">Rp 40K</span><button class="icon-add" data-add-to-cart data-id="dr-smoothie" data-name="Mango Passion Smoothie" data-price="40000" aria-label="Add Mango Passion Smoothie"><i data-lucide="plus"></i></button></div>
+          <div class="list-item"><span class="list-item__icon"><i data-lucide="glass-water"></i></span><div class="list-item__info"><h3>Watermelon Juice</h3><p>Freshly pressed, no sugar</p></div><span class="price">Rp 30K</span><button class="icon-add" data-add-to-cart data-id="dr-watermelon" data-name="Watermelon Juice" data-price="30000" aria-label="Add Watermelon Juice"><i data-lucide="plus"></i></button></div>
+          <div class="list-item"><span class="list-item__icon"><i data-lucide="cup-soda"></i></span><div class="list-item__info"><h3>Iced Lemon Tea</h3><p>Homemade, lightly sweet</p></div><span class="price">Rp 25K</span><button class="icon-add" data-add-to-cart data-id="dr-lemon-tea" data-name="Iced Lemon Tea" data-price="25000" aria-label="Add Iced Lemon Tea"><i data-lucide="plus"></i></button></div>
+        </div>
+      </section>
+
+      <div class="order-cta">
+        <div>
+          <h3>Ready to order?</h3>
+          <p>Review your items, choose dine-in, takeaway or hotel delivery &amp; confirm in seconds.</p>
+        </div>
+        <button type="button" class="btn btn--dark" data-open-cart><i data-lucide="shopping-bag"></i> Review Order · <span data-cart-total>Rp 0</span></button>
+      </div>
+    </div>
+  </main>
+
+  <button type="button" class="btn btn--primary floating-cart" data-open-cart aria-label="Open your order">
+    <i data-lucide="shopping-bag"></i> <span data-cart-count>0</span> items · <span data-cart-total>Rp 0</span>
+  </button>
+
+  <div id="site-footer"></div>
+<!-- dewasite-demo -->
+<style>#dws-badge{position:fixed;left:14px;bottom:14px;z-index:2147483646;display:none;align-items:center;gap:8px;padding:9px 14px 9px 10px;border-radius:999px;background:rgba(12,14,24,.88);color:#fff!important;font:600 13px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;text-decoration:none!important;box-shadow:0 8px 24px rgba(0,0,0,.25);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);letter-spacing:.01em}#dws-badge:hover{background:#4f46e5}#dws-badge b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#6366f1,#22d3ee);font-size:12px}</style>
+<a id="dws-badge" href="../../#portofolio" title="Kembali ke portofolio Dewasite Web Design"><b>D</b>&larr; Portofolio Dewasite</a>
+<script>(function(){try{if(window.self===window.top){document.getElementById('dws-badge').style.display='inline-flex';}}catch(e){}})();</script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  // Dewasite Web Design — Cloudflare Workers (static assets)
+  // Deploy: npx wrangler deploy  (atau otomatis via Cloudflare Workers Builds dari GitHub)
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "dewasite",
+  "compatibility_date": "2026-12-19",
+  "workers_dev": true,
+  "assets": {
+    "directory": "./",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  }
+}

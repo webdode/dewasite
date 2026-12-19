@@ -1,0 +1,12 @@
+{
+  "name": "EKA MAS Home Stay",
+  "short_name": "EKA MAS",
+  "description": "A quiet guest house in Mas Village, Ubud, Bali",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8f2e6",
+  "theme_color": "#1d3b2e",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

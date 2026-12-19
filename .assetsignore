@@ -1,0 +1,13 @@
+# File yang TIDAK ikut di-online-kan oleh Cloudflare (Workers static assets)
+.git
+.gitignore
+.assetsignore
+.DS_Store
+node_modules
+.wrangler
+wrangler.jsonc
+README.md
+tools
+screenshots
+CNAME
+.nojekyll

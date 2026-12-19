@@ -1,0 +1,1580 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Aplikasi Kasir Toko Ecer & Grosir</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'] }
+        }
+      }
+    };
+  </script>
+  <!-- Elegant Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+<meta name="robots" content="noindex, follow">
+</head>
+<body class="app-body text-slate-800 font-sans antialiased min-h-screen flex flex-col pb-16 lg:pb-0 w-full max-w-full overflow-x-hidden">
+
+  <!-- TOP STATUS & HEADER BAR -->
+  <header class="app-header sticky top-0 z-40 w-full max-w-full overflow-hidden">
+    <div class="max-w-[1440px] w-full mx-auto px-3 sm:px-5 lg:px-6">
+      
+      <!-- Top Row: Brand & Action Controls -->
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between py-2 sm:py-2.5 gap-2 w-full">
+        
+        <!-- Row 1: Brand & Right Quick Controls on Mobile -->
+        <div class="flex items-center justify-between w-full md:w-auto min-w-0">
+          <div class="flex items-center space-x-2.5 sm:space-x-3 min-w-0">
+            <div class="brand-mark w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center text-white shrink-0">
+              <i class="fa-solid fa-cash-register text-sm sm:text-base"></i>
+            </div>
+            <div class="min-w-0">
+              <h1 id="headerStoreName" class="font-extrabold text-sm sm:text-base lg:text-[17px] text-slate-900 leading-tight truncate tracking-tight">Toko Berkah Grosir & Ecer</h1>
+              <div class="text-[10px] sm:text-[11px] text-slate-500 flex items-center gap-1.5 mt-0.5">
+                <span class="hidden sm:inline">Sistem Kasir</span>
+                <span class="hidden sm:inline text-slate-300">•</span>
+                <span id="currentRoleBadge" class="font-medium text-emerald-700 bg-emerald-50 px-1.5 py-0.2 rounded text-[10px] sm:text-[11px] border border-emerald-200 shrink-0">
+                  Kasir (Pegawai)
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mobile Right Controls (Online Badge, Segarkan & Admin Button) -->
+          <div class="flex items-center gap-1.5 md:hidden shrink-0">
+            <!-- Online/Offline Badge Compact Mobile -->
+            <div id="networkStatusBadgeMobile" class="network-status-badge flex items-center space-x-1 h-7 px-2 rounded-lg text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200 shrink-0">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse status-dot"></span>
+              <span class="status-text">Online</span>
+            </div>
+
+            <!-- Role Toggle Button Compact Mobile -->
+            <button onclick="app.openRoleChoiceModal()" class="role-toggle-btn flex items-center space-x-1 h-7 px-2 bg-slate-800 hover:bg-slate-900 text-white rounded-lg text-[10px] font-bold shadow-xs transition active:scale-95 shrink-0">
+              <i class="fa-solid fa-user-shield text-indigo-300 text-[10px] role-icon"></i>
+              <span class="role-btn-text">Admin</span>
+            </button>
+
+            <!-- Refresh Button Compact Mobile -->
+            <button onclick="app.refreshAll()" class="w-7 h-7 flex items-center justify-center bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg border border-slate-300 transition active:scale-95 shrink-0" title="Segarkan data & koneksi">
+              <i class="fa-solid fa-arrows-rotate text-slate-600 text-[11px]" id="refreshBtnIcon"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Row 2 on Mobile (Full Width Cashier Status) / Right Side on Desktop -->
+        <div class="w-full md:w-auto flex items-center justify-between md:justify-end gap-1.5 sm:gap-2">
+          
+          <!-- Dynamic Cashier Status (Login Dulu vs Profil Kasir Aktif) -->
+          <div id="cashierStatusContainer" class="w-full md:w-auto min-w-0">
+            <!-- Injected dynamically by app.updateCashierShiftUI() -->
+          </div>
+
+          <!-- Desktop Controls (Online/Offline, Admin Role Button, Refresh & Pending Sync) -->
+          <div class="hidden md:flex items-center gap-2 shrink-0">
+            <!-- Online/Offline Badge (Desktop) -->
+            <div id="networkStatusBadgeDesktop" class="network-status-badge flex items-center space-x-1.5 h-9 px-3 rounded-lg text-xs font-semibold bg-emerald-100 text-emerald-800 border border-emerald-200 transition-all duration-300">
+              <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse status-dot"></span>
+              <span class="status-text">Online</span>
+            </div>
+
+            <!-- Role Toggle Button (Desktop: Login Admin / Keluar Admin) -->
+            <button onclick="app.openRoleChoiceModal()" class="role-toggle-btn flex items-center space-x-1.5 h-9 px-3 bg-slate-800 hover:bg-slate-900 text-white rounded-lg text-xs font-semibold shadow-xs transition active:scale-95">
+              <i class="fa-solid fa-user-shield text-indigo-300 role-icon"></i>
+              <span class="role-btn-text">Login Admin</span>
+            </button>
+
+            <!-- Refresh / Segarkan Button (Desktop) -->
+            <button onclick="app.refreshAll()" class="flex items-center space-x-1.5 h-9 px-3 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-semibold border border-slate-300 transition active:scale-95" title="Segarkan data & koneksi">
+              <i class="fa-solid fa-arrows-rotate text-slate-500"></i>
+              <span>Segarkan</span>
+            </button>
+
+            <!-- Pending Sync Counter -->
+            <button id="syncNowBtn" onclick="app.manualSync()" class="relative hidden flex items-center space-x-1 h-9 px-2.5 bg-amber-50 text-amber-800 border border-amber-300 rounded-lg text-xs font-semibold hover:bg-amber-100 transition" title="Klik untuk sinkronisasi data ke Google Sheets">
+              <i class="fa-solid fa-cloud-arrow-up" id="syncIcon"></i>
+              <span>Antrean: <b id="pendingCountBadge">0</b></span>
+            </button>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="flex items-center space-x-1 sm:space-x-2 border-t border-slate-100 py-1.5 overflow-x-auto no-scrollbar">
+        <button onclick="app.switchTab('pos')" id="tab-pos" class="nav-tab active-tab">
+          <i class="fa-solid fa-cart-shopping mr-1.5"></i>Kasir
+        </button>
+        <button onclick="app.switchTab('history')" id="tab-history" class="nav-tab">
+          <i class="fa-solid fa-receipt mr-1.5"></i>Riwayat Transaksi
+        </button>
+        <button onclick="app.switchTab('expenses')" id="tab-expenses" class="nav-tab">
+          <i class="fa-solid fa-file-invoice-dollar mr-1.5"></i>Pengeluaran Biaya
+        </button>
+        <!-- Manager tabs (Pemilik & Admin) -->
+        <button onclick="app.switchTab('profitloss')" id="tab-profitloss" class="nav-tab manager-tab hidden">
+          <i class="fa-solid fa-chart-line mr-1.5"></i>Laba Rugi
+        </button>
+        <button onclick="app.switchTab('products')" id="tab-products" class="nav-tab manager-tab hidden">
+          <i class="fa-solid fa-boxes-stacked mr-1.5"></i>Master Produk & Stok
+        </button>
+        <button onclick="app.switchTab('employees')" id="tab-employees" class="nav-tab manager-tab hidden">
+          <i class="fa-solid fa-users-gear mr-1.5"></i>Kelola Pegawai
+        </button>
+        <!-- Owner only tabs (Khusus Pemilik - Hilang saat login Admin) -->
+        <button onclick="app.switchTab('settings')" id="tab-settings" class="nav-tab owner-tab hidden">
+          <i class="fa-solid fa-gear mr-1.5"></i>Pengaturan Database
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- OFFLINE WARNING BANNER -->
+  <div id="offlineNoticeBanner" class="hidden bg-amber-500 text-white text-xs py-2 px-4 text-center font-medium shadow-inner flex items-center justify-center gap-2">
+    <i class="fa-solid fa-triangle-exclamation"></i>
+    <span>Perangkat sedang <b>OFFLINE (Tanpa Internet)</b>. Semua transaksi tetap disimpan otomatis di perangkat ini dan akan dikirim ke Google Sheets saat internet kembali terhubung.</span>
+  </div>
+
+  <!-- MAIN APP CONTAINER -->
+  <main class="flex-1 max-w-[1440px] w-full mx-auto px-3 sm:px-5 lg:px-6 py-4 sm:py-5">
+
+    <!-- ==================== TAB 1: KASIR (POS) ==================== -->
+    <section id="view-pos" class="tab-view block">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 items-start lg:items-stretch lg:h-[calc(100vh-148px)] lg:overflow-hidden">
+        
+        <!-- Left: Product Catalog & Search (7 Cols on LG, 8 Cols on XL) -->
+        <div class="lg:col-span-7 xl:col-span-8 flex flex-col lg:h-full lg:overflow-hidden space-y-3.5 lg:space-y-0 lg:gap-4 min-h-0">
+          <!-- Search & Filter Bar (Fixed on top of left panel on PC) -->
+          <div class="pos-panel p-3 sm:p-3.5 shrink-0">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+              <div class="relative flex-1">
+                <span class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400">
+                  <i class="fa-solid fa-magnifying-glass text-sm"></i>
+                </span>
+                <input type="text" id="posSearchInput" oninput="app.renderPosProducts()" placeholder="Cari barang atau kategori…" class="pos-search w-full pl-11 pr-4 h-11 text-sm">
+              </div>
+              <!-- Category Chips -->
+              <div class="cat-segment flex items-center gap-1 overflow-x-auto no-scrollbar" id="categoryFilterContainer">
+                <button onclick="app.setCategoryFilter('all')" class="cat-chip active" data-cat="all">Semua</button>
+                <button onclick="app.setCategoryFilter('Rokok')" class="cat-chip" data-cat="Rokok">Rokok</button>
+                <button onclick="app.setCategoryFilter('Sembako')" class="cat-chip" data-cat="Sembako">Sembako</button>
+                <button onclick="app.setCategoryFilter('Minuman')" class="cat-chip" data-cat="Minuman">Minuman</button>
+                <button onclick="app.setCategoryFilter('Lainnya')" class="cat-chip" data-cat="Lainnya">Lainnya</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Independent Scroll Wrapper for Product Catalog on PC -->
+          <div class="lg:flex-1 lg:overflow-y-auto lg:pr-1.5 lg:pb-2 custom-scroll min-h-0">
+            <!-- Product Grid: 1 col on mobile, 2 cols on tablet/laptop, 3 cols on wide PC -->
+            <div id="posProductGrid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3 sm:gap-4">
+              <!-- Product cards injected by app.renderPosProducts() -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Cart & Checkout (5 Cols on LG, 4 Cols on XL) - Independent Scroll on PC -->
+        <div id="posCartSection" class="pos-panel lg:col-span-5 xl:col-span-4 flex flex-col lg:h-full lg:overflow-y-auto custom-scroll min-h-0 overflow-hidden">
+          
+          <!-- Cart Header -->
+          <div class="px-4 sm:px-5 py-3 border-b border-slate-100 flex items-center justify-between bg-white shrink-0 sticky top-0 z-10">
+            <div class="flex items-center gap-2">
+              <h2 class="font-extrabold text-[15px] sm:text-base text-slate-900 tracking-tight">Keranjang</h2>
+              <span id="cartCountBadge" class="bg-slate-900 text-white text-[11px] min-w-[22px] h-[22px] px-1.5 rounded-full font-bold inline-flex items-center justify-center tabular-nums">0</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button onclick="app.addCustomerBranch()" class="text-xs bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200/80 px-2.5 py-1.5 rounded-lg font-bold transition flex items-center gap-1 active:scale-95" title="Buat cabang keranjang untuk melayani pelanggan lain terlebih dahulu">
+                <i class="fa-solid fa-user-plus text-[11px]"></i>
+                <span>+ Cabang Pelanggan</span>
+              </button>
+              <button onclick="app.clearCart()" class="text-xs text-slate-400 hover:text-rose-600 hover:bg-rose-50 px-2 py-1.5 rounded-lg font-semibold transition" title="Kosongkan keranjang pelanggan aktif">
+                <i class="fa-regular fa-trash-can"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Multi-Customer Branch Tabs (Cabang Pelanggan) -->
+          <div id="customerBranchBar" class="px-3.5 sm:px-4 py-2 bg-slate-100/80 border-b border-slate-200/70 flex items-center gap-1.5 overflow-x-auto no-scrollbar shrink-0">
+            <!-- Injected dynamically by app.renderCustomerBranches() -->
+          </div>
+
+          <!-- Dynamic Active Cashier & Shift Bar with Closing Shift Action -->
+          <div id="cartCashierBarContainer" class="shrink-0">
+            <!-- Injected dynamically by app.updateCashierShiftUI() -->
+          </div>
+
+          <!-- Customer Info & Payment Type -->
+          <div class="px-4 sm:px-5 py-3 border-b border-slate-100 grid grid-cols-12 gap-2 shrink-0">
+            <div class="col-span-7 relative">
+              <i class="fa-regular fa-user absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs pointer-events-none"></i>
+              <input type="text" id="customerNameInput" oninput="app.onCustomerMetaChange()" placeholder="Nama pelanggan (opsional)" class="pos-field w-full pl-8 pr-2.5 h-9 text-xs">
+            </div>
+            <div class="col-span-5">
+              <select id="paymentTypeSelect" onchange="app.onCustomerMetaChange()" class="pos-field w-full px-2.5 h-9 text-xs font-semibold text-slate-700">
+                <option value="Tunai">Tunai / Cash</option>
+                <option value="Transfer">Transfer / QRIS</option>
+                <option value="Hutang">Hutang / Bon</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Cart Item List -->
+          <div id="cartItemList" class="min-h-[160px] lg:flex-1 overflow-y-auto px-4 sm:px-5 py-1 custom-scroll divide-y divide-slate-100">
+            <div id="cartEmptyState" class="h-full flex flex-col items-center justify-center text-slate-400 py-10">
+              <div class="w-14 h-14 rounded-2xl bg-slate-50 border border-slate-100 flex items-center justify-center mb-3">
+                <i class="fa-solid fa-basket-shopping text-xl text-slate-300"></i>
+              </div>
+              <p class="text-sm font-semibold text-slate-600">Keranjang masih kosong</p>
+              <p class="text-xs text-slate-400 mt-0.5">Pilih satuan barang untuk menambahkan</p>
+            </div>
+          </div>
+
+          <!-- Cart Summary & Checkout Button -->
+          <div class="checkout-panel p-4 sm:p-5 space-y-3.5 shrink-0 mt-auto">
+            
+            <!-- Subtotal & Discount -->
+            <div class="space-y-2 text-xs">
+              <div class="flex justify-between items-center text-slate-400">
+                <span>Subtotal</span>
+                <span id="cartSubtotalText" class="font-semibold text-slate-200 tabular-nums">Rp 0</span>
+              </div>
+              <div class="flex justify-between items-center text-slate-400">
+                <span>Diskon (Rp)</span>
+                <input type="number" id="cartDiscountInput" oninput="app.updateCartSummary()" value="0" min="0" class="checkout-field w-28 text-right px-2.5 h-8 text-xs font-semibold tabular-nums">
+              </div>
+            </div>
+
+            <!-- Total Bayar Highlight -->
+            <div class="flex justify-between items-end pt-3 border-t border-white/10">
+              <span class="text-[11px] uppercase tracking-[0.14em] font-semibold text-slate-400 pb-1">Total Bayar</span>
+              <span id="cartTotalText" class="font-extrabold text-2xl sm:text-[28px] leading-none text-white tabular-nums tracking-tight">Rp 0</span>
+            </div>
+
+            <!-- Quick Cash Buttons -->
+            <div class="grid grid-cols-4 gap-1.5">
+              <button onclick="app.setQuickCash('pas')" class="quick-cash">Uang Pas</button>
+              <button onclick="app.setQuickCash(50000)" class="quick-cash">50.000</button>
+              <button onclick="app.setQuickCash(100000)" class="quick-cash">100.000</button>
+              <button onclick="app.setQuickCash(200000)" class="quick-cash">200.000</button>
+            </div>
+
+            <!-- Cash Tendered & Kembalian -->
+            <div class="grid grid-cols-2 gap-2.5 text-xs">
+              <div>
+                <label class="block text-[11px] font-medium text-slate-400 mb-1.5">Uang Diterima</label>
+                <input type="number" id="cashReceivedInput" oninput="app.calcKembalian()" placeholder="0" class="checkout-field w-full px-3 h-10 text-sm font-bold tabular-nums">
+              </div>
+              <div>
+                <label class="block text-[11px] font-medium text-slate-400 mb-1.5">Kembalian</label>
+                <div id="cashChangeDisplay" class="change-display">Rp 0</div>
+              </div>
+            </div>
+
+            <!-- Checkout Action -->
+            <button onclick="app.processCheckout()" id="btnProcessCheckout" class="checkout-btn w-full h-12 text-sm flex items-center justify-center gap-2 disabled:opacity-50">
+              <i class="fa-solid fa-check"></i>
+              <span>Selesaikan Transaksi</span>
+              <kbd class="hidden sm:inline-flex ml-1 text-[10px] font-semibold px-1.5 py-0.5 rounded-md bg-black/15 text-emerald-50">F9</kbd>
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- MOBILE STICKY BOTTOM CART BAR (Only on screens < lg) -->
+      <div id="mobileCartFloatingBar" class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-slate-900/95 backdrop-blur-md text-white px-4 py-2.5 border-t border-white/10 flex items-center justify-between gap-3" style="padding-bottom: max(0.625rem, env(safe-area-inset-bottom));">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="relative w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-basket-shopping text-sm"></i>
+            <span id="mobileCartCountBadge" class="absolute -top-1.5 -right-1.5 bg-emerald-400 text-slate-950 text-[10px] font-extrabold w-5 h-5 rounded-full flex items-center justify-center border-2 border-slate-900 tabular-nums">0</span>
+          </div>
+          <div class="min-w-0">
+            <span class="block text-[10px] text-slate-400 uppercase tracking-[0.12em] font-semibold">Total</span>
+            <span id="mobileCartTotalText" class="block font-extrabold text-base text-white truncate tabular-nums">Rp 0</span>
+          </div>
+        </div>
+        <button onclick="app.scrollToCart()" class="px-4 h-10 bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-white font-bold text-xs rounded-xl flex items-center gap-1.5 shrink-0 transition">
+          <span>Lihat Keranjang</span>
+          <i class="fa-solid fa-arrow-down text-[10px]"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: RIWAYAT TRANSAKSI ==================== -->
+    <section id="view-history" class="tab-view hidden space-y-4">
+      <div class="bg-white p-4 sm:p-5 rounded-2xl shadow-xs border border-slate-200 flex flex-col lg:flex-row lg:items-center justify-between gap-3.5">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold text-slate-900">Riwayat Penjualan & Nota</h2>
+          <p class="text-xs text-slate-500">Daftar transaksi tersimpan di perangkat dan status sinkronisasi ke spreadsheet</p>
+        </div>
+        <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
+          <input type="date" id="historyDateFilter" onchange="app.renderTransactionHistory()" class="col-span-2 sm:col-span-1 px-3 py-1.5 text-xs border border-slate-200 rounded-lg bg-slate-50 font-medium">
+          <select id="historyCashierFilter" onchange="app.renderTransactionHistory()" class="px-2.5 py-1.5 text-xs border border-slate-200 rounded-lg bg-white font-medium">
+            <option value="all">Semua Kasir</option>
+            <option value="Kasir 1">Kasir 1</option>
+            <option value="Kasir Mobile (HP)">Kasir Mobile (HP)</option>
+          </select>
+          <select id="historyShiftFilter" onchange="app.renderTransactionHistory()" class="px-2.5 py-1.5 text-xs border border-slate-200 rounded-lg bg-white font-medium">
+            <option value="all">Semua Shift</option>
+            <option value="Shift 1">Shift 1 (Pagi)</option>
+            <option value="Shift 2">Shift 2 (Siang)</option>
+            <option value="Shift 3">Shift 3 (Malam)</option>
+            <option value="Non-Shift">Non-Shift</option>
+          </select>
+          <button onclick="app.openShiftReportModal()" class="px-3 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-bold rounded-lg border border-emerald-300 transition flex items-center justify-center">
+            <i class="fa-solid fa-calculator mr-1.5"></i>Rekap Shift
+          </button>
+          <button onclick="app.renderTransactionHistory()" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-lg flex items-center justify-center">
+            <i class="fa-solid fa-rotate-right mr-1.5"></i>Refresh
+          </button>
+        </div>
+      </div>
+
+      <!-- History Table -->
+      <div class="bg-white rounded-2xl shadow-xs border border-slate-200 overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs whitespace-nowrap">
+            <thead class="bg-slate-50 text-slate-600 uppercase font-semibold border-b border-slate-200">
+              <tr>
+                <th class="py-3 px-4">No. Faktur</th>
+                <th class="py-3 px-4">Waktu</th>
+                <th class="py-3 px-4">Kasir & Shift</th>
+                <th class="py-3 px-4">Pelanggan</th>
+                <th class="py-3 px-4">Rincian Item</th>
+                <th class="py-3 px-4">Total</th>
+                <th class="py-3 px-4">Metode</th>
+                <th class="py-3 px-4">Status Cloud</th>
+                <th class="py-3 px-4 text-center">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="historyTableBody" class="divide-y divide-slate-100">
+              <!-- Rendered by JS -->
+            </tbody>
+          </table>
+        </div>
+        <div id="historyEmpty" class="hidden p-12 text-center text-slate-400">
+          <i class="fa-solid fa-folder-open text-3xl mb-2 opacity-50"></i>
+          <p>Belum ada riwayat transaksi pada tanggal ini</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: PENGELUARAN BIAYA ==================== -->
+    <section id="view-expenses" class="tab-view hidden space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        
+        <!-- Form Tambah Pengeluaran (4 Cols) -->
+        <div class="lg:col-span-4 bg-white p-4 sm:p-5 rounded-2xl shadow-xs border border-slate-200 space-y-4">
+          <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
+            <i class="fa-solid fa-plus-circle text-indigo-600"></i>
+            <span>Catat Biaya Operasional</span>
+          </h2>
+          <p class="text-xs text-slate-500">Catat pengeluaran toko seperti listrik, wifi, gaji, sewa, aqua galon, plastik, dll untuk perhitungan laba rugi.</p>
+
+          <form id="expenseForm" onsubmit="app.saveExpense(event)" class="space-y-3 text-xs">
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">Tanggal</label>
+              <input type="date" id="expenseDate" required class="w-full px-3 py-2 border border-slate-200 rounded-lg bg-slate-50 focus:bg-white">
+            </div>
+
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">Kategori Biaya</label>
+              <select id="expenseCategory" required class="w-full px-3 py-2 border border-slate-200 rounded-lg bg-white">
+                <option value="Listrik">Listrik & Token</option>
+                <option value="Gaji Pegawai">Gaji Pegawai</option>
+                <option value="Wifi & Komunikasi">Wifi & Pulsa / Internet</option>
+                <option value="Sewa Tempat">Sewa Tempat / Kios</option>
+                <option value="Perlengkapan Toko">Perlengkapan (Plastik, Kertas Struk, dll)</option>
+                <option value="Kebersihan & Keamanan">Kebersihan, Retribusi & Keamanan</option>
+                <option value="Konsumsi & Operasional">Konsumsi Karyawan / Air Galon</option>
+                <option value="Lain-lain">Lain-lain</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">Jumlah Biaya (Rp)</label>
+              <input type="number" id="expenseAmount" min="1" placeholder="Contoh: 150000" required class="w-full px-3 py-2 border border-slate-200 rounded-lg font-bold text-slate-800">
+            </div>
+
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">Keterangan / Catatan</label>
+              <textarea id="expenseNotes" rows="2" placeholder="Contoh: Bayar token listrik PLN 200rb" class="w-full px-3 py-2 border border-slate-200 rounded-lg"></textarea>
+            </div>
+
+            <button type="submit" class="w-full py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow-sm transition">
+              <i class="fa-solid fa-floppy-disk mr-1"></i>Simpan Pengeluaran
+            </button>
+          </form>
+        </div>
+
+        <!-- Tabel Riwayat Pengeluaran (8 Cols) -->
+        <div class="lg:col-span-8 bg-white p-4 sm:p-5 rounded-2xl shadow-xs border border-slate-200 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="font-bold text-slate-900">Daftar Biaya Operasional</h3>
+              <p class="text-xs text-slate-500">Total terdata di sistem lokal & cloud</p>
+            </div>
+            <div class="bg-rose-50 border border-rose-100 px-3 py-1.5 rounded-xl text-right">
+              <span class="text-[11px] text-rose-700 font-medium">Total Biaya Bulan Ini:</span>
+              <p id="totalExpenseThisMonthBadge" class="text-sm sm:text-base font-black text-rose-600">Rp 0</p>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs whitespace-nowrap">
+              <thead class="bg-slate-50 text-slate-600 uppercase font-semibold border-b border-slate-200">
+                <tr>
+                  <th class="py-2.5 px-3">Tanggal</th>
+                  <th class="py-2.5 px-3">Kategori</th>
+                  <th class="py-2.5 px-3">Keterangan</th>
+                  <th class="py-2.5 px-3">Jumlah</th>
+                  <th class="py-2.5 px-3">Cloud</th>
+                  <th class="py-2.5 px-3 text-center">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="expenseTableBody" class="divide-y divide-slate-100">
+                <!-- Rendered by JS -->
+              </tbody>
+            </table>
+          </div>
+          <div id="expenseEmpty" class="hidden p-8 text-center text-slate-400">
+            <p>Belum ada catatan pengeluaran</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: LABA RUGI (ADMIN ONLY) ==================== -->
+    <section id="view-profitloss" class="tab-view hidden space-y-5">
+      
+      <!-- Filter Period Card -->
+      <div class="bg-white p-4 sm:p-5 rounded-2xl shadow-xs border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 bg-purple-100 text-purple-800 text-[10px] font-bold rounded">KHUSUS ADMIN</span>
+            <h2 class="text-base sm:text-lg font-bold text-slate-900">Laporan Laba Rugi Toko</h2>
+          </div>
+          <p class="text-xs text-slate-500 mt-0.5">Perhitungan otomatis: Omset Penjualan - HPP (Modal Barang) - Biaya Operasional = Laba Bersih</p>
+        </div>
+
+        <!-- Period Selectors -->
+        <div class="grid grid-cols-3 sm:flex items-center gap-2">
+          <select id="plModeSelect" onchange="app.renderProfitLoss()" class="text-xs font-semibold px-2.5 py-2 bg-slate-50 border border-slate-200 rounded-lg">
+            <option value="monthly">Bulanan</option>
+            <option value="yearly">Tahunan</option>
+          </select>
+          <select id="plMonthSelect" onchange="app.renderProfitLoss()" class="text-xs font-semibold px-2.5 py-2 bg-slate-50 border border-slate-200 rounded-lg">
+            <option value="1">Januari</option>
+            <option value="2">Februari</option>
+            <option value="3">Maret</option>
+            <option value="4">April</option>
+            <option value="5">Mei</option>
+            <option value="6">Juni</option>
+            <option value="7">Juli</option>
+            <option value="8">Agustus</option>
+            <option value="9">September</option>
+            <option value="10">Oktober</option>
+            <option value="11">November</option>
+            <option value="12">Desember</option>
+          </select>
+          <select id="plYearSelect" onchange="app.renderProfitLoss()" class="text-xs font-semibold px-2.5 py-2 bg-slate-50 border border-slate-200 rounded-lg">
+            <!-- Injected by JS -->
+          </select>
+        </div>
+      </div>
+
+      <!-- KPI Summary Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
+        <!-- Revenue / Omset -->
+        <div class="bg-white p-4 sm:p-5 rounded-2xl shadow-xs border border-slate-200">
+          <div class="flex items-center justify-between text-slate-500 text-xs mb-1.5">
+            <span>Total Omset (Penjualan)</span>
+            <div class="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center">
+              <i class="fa-solid fa-arrow-trend-up"></i>
+            </div>
+          </div>
+          <h3 id="kpiRevenue" class="text-xl sm:text-2xl font-black text-slate-900">Rp 0</h3>
+          <p id="kpiTxCount" class="text-[11px] text-slate-400 mt-1">0 transaksi berhasil</p>
+        </div>
+
+        <!-- COGS / HPP (Modal) -->
+        <div class="bg-white p-4 sm:p-5 rounded-2xl shadow-xs border border-slate-200">
+          <div class="flex items-center justify-between text-slate-500 text-xs mb-1.5">
+            <span>Total Modal Barang (HPP)</span>
+            <div class="w-8 h-8 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center">
+              <i class="fa-solid fa-boxes-packing"></i>
+            </div>
+          </div>
+          <h3 id="kpiHpp" class="text-xl sm:text-2xl font-black text-amber-600">Rp 0</h3>
+          <p class="text-[11px] text-slate-400 mt-1">Harga pokok modal barang terjual</p>
+        </div>
+
+        <!-- Total Expenses (Biaya) -->
+        <div class="bg-white p-4 sm:p-5 rounded-2xl shadow-xs border border-slate-200">
+          <div class="flex items-center justify-between text-slate-500 text-xs mb-1.5">
+            <span>Biaya Operasional Toko</span>
+            <div class="w-8 h-8 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center">
+              <i class="fa-solid fa-receipt"></i>
+            </div>
+          </div>
+          <h3 id="kpiExpenses" class="text-xl sm:text-2xl font-black text-rose-600">Rp 0</h3>
+          <p class="text-[11px] text-slate-400 mt-1">Listrik, Wifi, Gaji, dll</p>
+        </div>
+
+        <!-- Net Profit (Laba Bersih) -->
+        <div class="bg-white p-4 sm:p-5 rounded-2xl shadow-xs border border-slate-200">
+          <div class="flex items-center justify-between text-slate-500 text-xs mb-1.5">
+            <span>Laba Bersih (Net Profit)</span>
+            <div class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center">
+              <i class="fa-solid fa-sack-dollar"></i>
+            </div>
+          </div>
+          <h3 id="kpiNetProfit" class="text-xl sm:text-2xl font-black text-emerald-600">Rp 0</h3>
+          <p id="kpiMargin" class="text-[11px] text-slate-400 mt-1">Margin: 0%</p>
+        </div>
+      </div>
+
+      <!-- Financial Statement Detail Table -->
+      <div class="bg-white p-4 sm:p-6 rounded-2xl shadow-xs border border-slate-200 space-y-4">
+        <h3 class="font-bold text-sm sm:text-base text-slate-900 border-b border-slate-100 pb-3 flex flex-wrap items-center justify-between gap-2">
+          <span>Rincian Laporan Laba Rugi</span>
+          <span id="plPeriodTitle" class="text-xs text-indigo-600 font-semibold bg-indigo-50 px-2.5 py-1 rounded">Bulan Berjalan</span>
+        </h3>
+
+        <div class="space-y-2.5 text-xs sm:text-sm">
+          <!-- 1. Pendapatan -->
+          <div class="flex justify-between items-center py-2 border-b border-slate-100 gap-2">
+            <span class="font-semibold text-slate-800">1. Total Pendapatan Penjualan (Gross Sales)</span>
+            <span id="plRowGrossSales" class="font-bold text-slate-900 shrink-0">Rp 0</span>
+          </div>
+          <div class="flex justify-between items-center py-1 pl-3 sm:pl-4 text-xs text-slate-500 gap-2">
+            <span>Potongan / Diskon Penjualan</span>
+            <span id="plRowDiscounts" class="text-red-500 shrink-0">(Rp 0)</span>
+          </div>
+          <div class="flex justify-between items-center py-2 bg-slate-50 px-3 rounded-lg font-bold text-slate-800 gap-2">
+            <span>Pendapatan Bersih Penjualan</span>
+            <span id="plRowNetSales" class="shrink-0">Rp 0</span>
+          </div>
+
+          <!-- 2. HPP & Laba Kotor -->
+          <div class="flex justify-between items-center py-2 border-b border-slate-100 gap-2">
+            <span class="font-semibold text-slate-800">2. Harga Pokok Penjualan (HPP / Modal Barang)</span>
+            <span id="plRowHpp" class="font-bold text-amber-600 shrink-0">(Rp 0)</span>
+          </div>
+          <div class="flex justify-between items-center py-2 bg-indigo-50/60 text-indigo-900 px-3 rounded-lg font-bold gap-2">
+            <span>LABA KOTOR (Gross Profit)</span>
+            <span id="plRowGrossProfit" class="shrink-0">Rp 0</span>
+          </div>
+
+          <!-- 3. Rincian Beban Operasional -->
+          <div class="pt-2">
+            <span class="font-semibold text-slate-800">3. Beban & Biaya Operasional:</span>
+            <div id="plExpenseBreakdown" class="mt-2 pl-3 sm:pl-4 space-y-1.5 text-xs text-slate-600">
+              <!-- Injected by JS: Listrik, Gaji, Wifi, dll -->
+            </div>
+            <div class="flex justify-between items-center py-2 mt-2 bg-rose-50/50 text-rose-900 px-3 rounded-lg font-semibold text-xs gap-2">
+              <span>Total Beban Operasional</span>
+              <span id="plRowTotalExpenses" class="font-bold text-rose-600 shrink-0">(Rp 0)</span>
+            </div>
+          </div>
+
+          <!-- 4. Laba Bersih Final -->
+          <div class="flex justify-between items-center py-3 bg-emerald-600 text-white px-4 rounded-xl font-black text-sm sm:text-base shadow-md gap-2">
+            <span>LABA BERSIH AKHIR (Net Income)</span>
+            <span id="plRowFinalNetProfit" class="shrink-0">Rp 0</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: MASTER PRODUK & STOK (ADMIN ONLY) ==================== -->
+    <section id="view-products" class="tab-view hidden space-y-5">
+      
+      <!-- Top Action Bar -->
+      <div class="bg-white p-4 sm:p-5 rounded-2xl shadow-xs border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold text-slate-900">Master Data Produk & Satuan Bertingkat</h2>
+          <p class="text-xs text-slate-500">Atur barang ecer dan grosir (Contoh: Rokok per Bal, Slop, Bungkus, dan Batang)</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- Toggle Quick Edit Mode for All Products -->
+          <button id="btnToggleQuickStock" onclick="app.toggleQuickStockEdit()" class="flex-1 sm:flex-initial justify-center px-3.5 py-2 bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-bold rounded-xl border border-amber-300 shadow-xs flex items-center gap-1.5 transition" title="Buka kolom edit stok untuk semua barang sekaligus">
+            <i class="fa-solid fa-pen-to-square" id="iconQuickStock"></i>
+            <span id="textQuickStock">Ubah Stok Semua Barang</span>
+          </button>
+          <!-- Save All Quick Stock (hidden until quick mode active) -->
+          <button id="btnSaveAllQuickStock" onclick="app.saveAllQuickStock()" class="hidden flex-1 sm:flex-initial justify-center px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl shadow-xs flex items-center gap-1.5 transition">
+            <i class="fa-solid fa-check-double"></i>
+            <span>Simpan Semua Stok</span>
+          </button>
+          <button onclick="app.openProductModal()" class="flex-1 sm:flex-initial justify-center px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-xl shadow-xs flex items-center gap-1.5 transition">
+            <i class="fa-solid fa-plus"></i>
+            <span>Tambah Barang Baru</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Product List Table -->
+      <div class="bg-white rounded-2xl shadow-xs border border-slate-200 overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-50 text-slate-600 uppercase font-semibold border-b border-slate-200 whitespace-nowrap">
+              <tr>
+                <th class="py-3 px-4">Nama Barang & Kategori</th>
+                <th class="py-3 px-4">Satuan Dasar & Stok</th>
+                <th class="py-3 px-4">Konfigurasi Satuan (Ecer / Grosir)</th>
+                <th class="py-3 px-4">Harga Beli Dasar (HPP)</th>
+                <th class="py-3 px-4 text-center">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="productMasterTableBody" class="divide-y divide-slate-100">
+              <!-- Rendered by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+ 
+    <!-- ==================== TAB 6: KELOLA PEGAWAI ==================== -->
+    <section id="view-employees" class="tab-view hidden space-y-5">
+      <div class="bg-white p-4 sm:p-5 rounded-2xl shadow-xs border border-slate-200 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2 mb-1">
+            <span id="empHeaderRoleBadge" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-purple-100 text-purple-800 border border-purple-200">
+              <i class="fa-solid fa-crown mr-1"></i>Akses Khusus Pemilik Toko
+            </span>
+          </div>
+          <h2 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
+            <i class="fa-solid fa-users-gear text-indigo-600"></i>
+            <span id="empHeaderTitle">Kelola Akun Admin Toko & Kasir</span>
+          </h2>
+          <p id="empHeaderSubtitle" class="text-xs text-slate-500 mt-0.5">Buat User ID dan PIN khusus untuk mengelola Admin Toko serta Staf Kasir (Pegawai)</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <button id="empBtnManageCounters" onclick="app.openCashierCountersModal()" class="flex-1 sm:flex-initial justify-center px-3.5 py-2 bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold rounded-xl shadow-xs flex items-center gap-1.5 transition active:scale-95" title="Kelola daftar nomor dan loket kasir yang tersedia">
+            <i class="fa-solid fa-list-check text-amber-400"></i>
+            <span>Kelola Loket Kasir</span>
+          </button>
+          <button id="empBtnAddAdmin" onclick="app.openEmployeeModal(null, 'admin')" class="flex-1 sm:flex-initial justify-center px-3.5 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-xl shadow-xs flex items-center gap-1.5 transition active:scale-95">
+            <i class="fa-solid fa-user-shield"></i>
+            <span>+ Tambah Admin Toko</span>
+          </button>
+          <button id="empBtnAddCashier" onclick="app.openEmployeeModal(null, 'cashier')" class="flex-1 sm:flex-initial justify-center px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl shadow-xs flex items-center gap-1.5 transition active:scale-95">
+            <i class="fa-solid fa-cash-register"></i>
+            <span>+ Tambah Kasir Baru</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Filter Kategori Akun -->
+      <div id="empFilterContainer" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+        <button onclick="app.setEmployeeFilter('all')" id="empFilter-all" class="emp-filter-chip active flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition shrink-0">
+          <i class="fa-solid fa-users"></i>
+          <span>Semua Akun</span>
+          <span id="badgeCountAll" class="ml-1 px-1.5 py-0.5 rounded-full text-[10px] bg-white/25">0</span>
+        </button>
+        <button onclick="app.setEmployeeFilter('admin')" id="empFilter-admin" class="emp-filter-chip flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition shrink-0">
+          <i class="fa-solid fa-user-shield text-blue-600"></i>
+          <span>Kelola Admin Toko</span>
+          <span id="badgeCountAdmin" class="ml-1 px-1.5 py-0.5 rounded-full text-[10px] bg-blue-100 text-blue-800">0</span>
+        </button>
+        <button onclick="app.setEmployeeFilter('cashier')" id="empFilter-cashier" class="emp-filter-chip flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition shrink-0">
+          <i class="fa-solid fa-cash-register text-emerald-600"></i>
+          <span>Kelola Kasir (Pegawai)</span>
+          <span id="badgeCountCashier" class="ml-1 px-1.5 py-0.5 rounded-full text-[10px] bg-emerald-100 text-emerald-800">0</span>
+        </button>
+      </div>
+
+      <!-- 1. Tabel Kelola Admin Toko -->
+      <div id="adminSectionContainer" class="bg-white rounded-2xl shadow-xs border border-blue-200 overflow-hidden">
+        <div class="p-3.5 sm:p-4 bg-gradient-to-r from-blue-50/90 to-sky-50/50 border-b border-blue-100 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-lg bg-blue-600 text-white flex items-center justify-center text-sm shadow-xs shrink-0">
+              <i class="fa-solid fa-user-shield"></i>
+            </div>
+            <div>
+              <h3 class="font-bold text-xs sm:text-sm text-blue-950 flex items-center gap-1.5 flex-wrap">
+                <span>Daftar Akun Admin Toko</span>
+                <span class="text-[10px] font-semibold text-blue-700 bg-blue-100 px-2 py-0.5 rounded-md border border-blue-200">Akses Laba Rugi, Produk & Kasir</span>
+              </h3>
+              <p class="text-[11px] text-blue-700/80">Admin Toko memiliki akses penuh ke Laba Rugi & Master Produk, namun tidak memiliki menu Kelola Pegawai & Pengaturan Database.</p>
+            </div>
+          </div>
+          <button onclick="app.openEmployeeModal(null, 'admin')" class="text-xs font-bold text-blue-700 hover:text-blue-900 bg-white hover:bg-blue-50 px-3 py-1.5 rounded-lg border border-blue-300 transition shadow-2xs shrink-0">
+            <i class="fa-solid fa-plus mr-1"></i>Tambah Admin
+          </button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs whitespace-nowrap">
+            <thead class="bg-slate-50 text-slate-600 uppercase font-semibold border-b border-slate-200">
+              <tr>
+                <th class="py-3 px-4">ID Admin</th>
+                <th class="py-3 px-4">Nama Lengkap</th>
+                <th class="py-3 px-4">Peran (Role)</th>
+                <th class="py-3 px-4">PIN Login</th>
+                <th class="py-3 px-4">Status</th>
+                <th class="py-3 px-4 text-center">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="adminTableBody" class="divide-y divide-slate-100">
+              <!-- Rendered by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 2. Tabel Kelola Kasir (Pegawai) -->
+      <div id="cashierSectionContainer" class="bg-white rounded-2xl shadow-xs border border-emerald-200 overflow-hidden">
+        <div class="p-3.5 sm:p-4 bg-gradient-to-r from-emerald-50/90 to-teal-50/50 border-b border-emerald-100 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-lg bg-emerald-600 text-white flex items-center justify-center text-sm shadow-xs shrink-0">
+              <i class="fa-solid fa-cash-register"></i>
+            </div>
+            <div>
+              <h3 class="font-bold text-xs sm:text-sm text-emerald-950 flex items-center gap-1.5 flex-wrap">
+                <span>Daftar Akun Kasir (Pegawai)</span>
+                <span class="text-[10px] font-semibold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-md border border-emerald-200">Khusus Transaksi POS & Shift</span>
+              </h3>
+              <p class="text-[11px] text-emerald-700/80">Staf kasir melayani penjualan harian di loket kasir, melihat riwayat transaksi, dan mencetak rekap tutup shift.</p>
+            </div>
+          </div>
+          <button onclick="app.openEmployeeModal(null, 'cashier')" class="text-xs font-bold text-emerald-700 hover:text-emerald-900 bg-white hover:bg-emerald-50 px-3 py-1.5 rounded-lg border border-emerald-300 transition shadow-2xs shrink-0">
+            <i class="fa-solid fa-plus mr-1"></i>Tambah Kasir
+          </button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs whitespace-nowrap">
+            <thead class="bg-slate-50 text-slate-600 uppercase font-semibold border-b border-slate-200">
+              <tr>
+                <th class="py-3 px-4">User ID</th>
+                <th class="py-3 px-4">Nama Lengkap</th>
+                <th class="py-3 px-4">Peran (Role)</th>
+                <th class="py-3 px-4">PIN Login</th>
+                <th class="py-3 px-4">Kasir Default</th>
+                <th class="py-3 px-4">Status</th>
+                <th class="py-3 px-4 text-center">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="cashierTableBody" class="divide-y divide-slate-100">
+              <!-- Rendered by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 7: PENGATURAN (KHUSUS PEMILIK TOKO) ==================== -->
+    <section id="view-settings" class="tab-view hidden">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+        <!-- SISI KIRI: PENGATURAN DATABASE & PROFIL TOKO -->
+        <div class="lg:col-span-7 bg-white p-4 sm:p-6 rounded-2xl shadow-xs border border-slate-200 space-y-6">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
+              <i class="fa-solid fa-cloud-arrow-up text-indigo-600"></i>
+              <span>Pengaturan Sinkronisasi Google Sheets</span>
+            </h2>
+            <p class="text-xs text-slate-500 mt-1">Hubungkan aplikasi kasir ini ke Google Spreadsheet Anda via Google Apps Script (GAS) Web App URL.</p>
+          </div>
+
+          <div class="space-y-4 text-xs">
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">Google Apps Script Web App URL</label>
+              <input type="url" id="settingGasUrl" value="https://script.google.com/macros/s/AKfycbyekZbA1vNZc-lbIvlkFqGBbV8v2KR5g8XTOe8SwdnC6z7SZEcHhemTKzX6npjgsfZwFw/exec" placeholder="https://script.google.com/macros/s/AKfycbx.../exec" class="w-full px-3 py-2 border border-slate-200 rounded-lg font-mono text-xs">
+              <p class="text-[11px] text-slate-400 mt-1">Dapatkan URL ini setelah menerapkan (deploy) Web App di Google Sheets.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block font-semibold text-slate-700 mb-1">Nama Toko</label>
+                <input type="text" id="settingStoreName" placeholder="Toko Berkah Grosir" class="w-full px-3 py-2 border border-slate-200 rounded-lg">
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-700 mb-1">No. Telp / WhatsApp</label>
+                <input type="text" id="settingStorePhone" placeholder="0812-3456-7890" class="w-full px-3 py-2 border border-slate-200 rounded-lg">
+              </div>
+            </div>
+
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">Alamat Toko</label>
+              <input type="text" id="settingStoreAddress" placeholder="Jl. Raya Pasar No. 123" class="w-full px-3 py-2 border border-slate-200 rounded-lg">
+            </div>
+
+            <div class="pt-2 flex flex-wrap items-center gap-2.5">
+              <button onclick="app.saveSettings()" class="flex-1 sm:flex-initial justify-center px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow-sm transition flex items-center">
+                <i class="fa-solid fa-floppy-disk mr-1.5"></i>Simpan Pengaturan Toko
+              </button>
+              <button onclick="app.testCloudConnection()" class="flex-1 sm:flex-initial justify-center px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold rounded-xl transition flex items-center">
+                <i class="fa-solid fa-vial mr-1.5"></i>Tes Koneksi Spreadsheet
+              </button>
+            </div>
+          </div>
+
+          <!-- Panduan Singkat -->
+          <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-4 text-xs text-indigo-900 space-y-2">
+            <p class="font-bold flex items-center gap-1.5">
+              <i class="fa-solid fa-circle-info"></i>
+              <span>Cara Menghubungkan ke Google Sheets:</span>
+            </p>
+            <ol class="list-decimal list-inside space-y-1 text-slate-700 text-[11px] leading-relaxed">
+              <li>Buka file <code class="bg-white px-1 py-0.5 rounded border border-indigo-200 font-mono">google-apps-script.js</code> yang telah kami sediakan di folder project ini.</li>
+              <li>Buat Google Spreadsheet baru di Google Drive Anda.</li>
+              <li>Klik menu <b>Ekstensi</b> &rarr; <b>Apps Script</b>.</li>
+              <li>Hapus kode bawaan dan tempel kode dari <code class="bg-white px-1 py-0.5 rounded border border-indigo-200 font-mono">google-apps-script.js</code>.</li>
+              <li>Klik tombol <b>Terapkan (Deploy)</b> &rarr; <b>Penerapan Baru (New Deployment)</b>.</li>
+              <li>Pilih jenis <b>Aplikasi Web (Web App)</b>, isi:
+                <ul class="list-disc list-inside pl-4 text-slate-600">
+                  <li>Jalankan sebagai: <b>Saya (Email Anda)</b></li>
+                  <li>Siapa yang memiliki akses: <b>Siapa saja (Anyone)</b></li>
+                </ul>
+              </li>
+              <li>Salin URL Aplikasi Web yang muncul dan tempelkan ke kolom URL di atas, lalu klik <b>Simpan</b>.</li>
+            </ol>
+          </div>
+
+          <!-- Data Reset / Backup Section -->
+          <div class="border-t border-slate-100 pt-5 space-y-3">
+            <h3 class="font-bold text-slate-900 text-sm">Cadangan & Reset Data Lokal</h3>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="app.exportLocalBackup()" class="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-semibold">
+                <i class="fa-solid fa-download mr-1"></i>Ekspor Cadangan JSON
+              </button>
+              <button onclick="app.loadSampleData()" class="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-semibold">
+                <i class="fa-solid fa-cube mr-1"></i>Muat Contoh Data Toko Rokok & Sembako
+              </button>
+              <button onclick="app.resetAllData()" class="px-3 py-2 bg-red-50 hover:bg-red-100 text-red-600 rounded-lg text-xs font-semibold">
+                <i class="fa-solid fa-trash mr-1"></i>Reset Semua Data Lokal
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- SISI KANAN: KELOLA LOGIN & UBAH NAMA PEMILIK TOKO -->
+        <div id="settingOwnerPinContainer" class="lg:col-span-5 bg-white rounded-2xl shadow-xs border border-purple-200 overflow-hidden">
+          <!-- Header Card Pemilik -->
+          <div class="p-4 sm:p-5 bg-gradient-to-r from-purple-700 to-indigo-700 text-white">
+            <div class="flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-white/15 backdrop-blur-xs flex items-center justify-center text-lg shadow-inner shrink-0">
+                  <i class="fa-solid fa-crown text-amber-300"></i>
+                </div>
+                <div>
+                  <span class="inline-block text-[10px] font-bold uppercase tracking-wider bg-white/20 px-2 py-0.5 rounded-full mb-0.5">Khusus Pemilik Toko</span>
+                  <h2 class="text-sm sm:text-base font-bold leading-tight">Kelola Login & Nama Pemilik</h2>
+                </div>
+              </div>
+              <button type="button" onclick="app.addNewOwnerAccount()" class="px-3 py-2 bg-amber-400 hover:bg-amber-300 text-purple-950 font-extrabold rounded-xl text-xs shadow-sm transition flex items-center gap-1.5 shrink-0 active:scale-95">
+                <i class="fa-solid fa-user-plus"></i>
+                <span>+ Tambah Pemilik</span>
+              </button>
+            </div>
+            <p class="text-[11px] text-purple-100 mt-2 leading-relaxed">Tambah akun pemilik baru, ubah nama tampilan pemilik, ganti PIN keamanan login, atau pindah akun pemilik yang sedang aktif.</p>
+          </div>
+
+          <div class="p-4 sm:p-5 space-y-4 text-xs">
+            <!-- Box 1: Status Sesi Pemilik Aktif & Pindah Login Pemilik -->
+            <div class="bg-purple-50/80 border border-purple-200 rounded-xl p-3.5 space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-semibold text-purple-900 flex items-center gap-1.5">
+                  <i class="fa-solid fa-user-check text-purple-700"></i>
+                  <span>Login Pemilik Saat Ini:</span>
+                </span>
+                <span id="settingCurrentActiveOwner" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-purple-700 text-white shadow-2xs">
+                  Dewa Ayu
+                </span>
+              </div>
+              <div class="pt-1 border-t border-purple-200/70 flex flex-wrap items-center justify-between gap-2">
+                <span class="text-[11px] text-purple-800">Ingin beralih ke akun pemilik lainnya?</span>
+                <button type="button" onclick="app.openPinModalForRole('owner')" class="px-3 py-1.5 bg-white hover:bg-purple-100 text-purple-800 font-bold rounded-lg border border-purple-300 text-[11px] transition flex items-center gap-1.5 shadow-2xs active:scale-95">
+                  <i class="fa-solid fa-repeat text-purple-600"></i>
+                  <span>Ubah / Ganti Login Pemilik</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Daftar Akun Pemilik (Dirender dinamis oleh JS) -->
+            <div id="ownerAccountsListContainer" class="space-y-3">
+              <!-- Injected by app.fillSettingsForm() -->
+            </div>
+
+            <!-- Tombol Tambah Pemilik Baru (di bawah daftar) -->
+            <button type="button" onclick="app.addNewOwnerAccount()" class="w-full py-2.5 px-4 bg-purple-50 hover:bg-purple-100 text-purple-800 font-bold rounded-xl border-2 border-dashed border-purple-300 hover:border-purple-400 transition flex items-center justify-center gap-2 active:scale-98">
+              <i class="fa-solid fa-plus-circle text-purple-600"></i>
+              <span>+ Tambah Pemilik Baru</span>
+            </button>
+
+            <!-- Tombol Simpan Khusus Akun Pemilik -->
+            <div class="pt-1">
+              <button type="button" onclick="app.saveOwnerAccountSettings()" class="w-full py-2.5 px-4 bg-purple-700 hover:bg-purple-800 text-white font-bold rounded-xl shadow-sm transition flex items-center justify-center gap-2 active:scale-98">
+                <i class="fa-solid fa-floppy-disk"></i>
+                <span>Simpan Nama & PIN Login Pemilik</span>
+              </button>
+              <p class="text-[11px] text-slate-400 text-center mt-2">Perubahan nama dan PIN langsung berlaku untuk login berikutnya maupun sesi yang sedang aktif.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- 0. MODAL PILIHAN LOGIN (POPUP PILIH LOGIN PEMILIK, ADMIN, ATAU KASIR) -->
+  <div id="loginChoiceModal" class="modal-overlay hidden">
+    <div class="modal-card max-w-sm w-full p-6 text-slate-800">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-lg shadow-xs">
+            <i class="fa-solid fa-users-gear"></i>
+          </div>
+          <div>
+            <h3 class="font-bold text-base text-slate-900 leading-tight">Pilih Akses Masuk</h3>
+            <p class="text-xs text-slate-500">Pilih peran akun untuk mulai menggunakan sistem</p>
+          </div>
+        </div>
+        <button onclick="app.closeLoginChoiceModal()" class="text-slate-400 hover:text-slate-600 text-lg">&times;</button>
+      </div>
+
+      <div class="py-4 space-y-2.5">
+        <!-- Opsi 1: Login Pemilik (Dewa Ayu / Dode Eka) -->
+        <button onclick="app.chooseLoginRole('owner')" class="w-full p-3 bg-gradient-to-r from-purple-50 to-indigo-50 hover:from-purple-100 hover:to-indigo-100 border-2 border-purple-300 hover:border-purple-400 rounded-2xl flex items-center justify-between text-left transition group shadow-xs">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-purple-700 text-white flex items-center justify-center text-base shadow-sm group-hover:scale-105 transition shrink-0">
+              <i class="fa-solid fa-crown"></i>
+            </div>
+            <div>
+              <span class="block font-bold text-sm text-purple-950">Login Pemilik Toko</span>
+              <span id="ownerChoiceSubtitle" class="block text-[11px] text-purple-700 font-medium leading-tight mt-0.5">Dewa Ayu & Dode Eka (Kelola penuh & PIN Pemilik)</span>
+            </div>
+          </div>
+          <i class="fa-solid fa-chevron-right text-purple-400 group-hover:translate-x-1 transition text-xs shrink-0"></i>
+        </button>
+
+        <!-- Opsi 2: Login Admin Toko -->
+        <button onclick="app.chooseLoginRole('admin')" class="w-full p-3 bg-gradient-to-r from-blue-50 to-sky-50 hover:from-blue-100 hover:to-sky-100 border-2 border-blue-200 hover:border-blue-400 rounded-2xl flex items-center justify-between text-left transition group shadow-xs">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center text-base shadow-sm group-hover:scale-105 transition shrink-0">
+              <i class="fa-solid fa-user-shield"></i>
+            </div>
+            <div>
+              <span class="block font-bold text-sm text-blue-950">Login Admin Toko</span>
+              <span class="block text-[11px] text-blue-700 font-medium leading-tight mt-0.5">Laba rugi, stok, laporan, & kasir (Dibuat Pemilik)</span>
+            </div>
+          </div>
+          <i class="fa-solid fa-chevron-right text-blue-400 group-hover:translate-x-1 transition text-xs shrink-0"></i>
+        </button>
+
+        <!-- Opsi 3: Login Pegawai / Kasir -->
+        <button onclick="app.chooseLoginRole('cashier')" class="w-full p-3 bg-gradient-to-r from-emerald-50 to-teal-50 hover:from-emerald-100 hover:to-teal-100 border-2 border-emerald-200 hover:border-emerald-400 rounded-2xl flex items-center justify-between text-left transition group shadow-xs">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center text-base shadow-sm group-hover:scale-105 transition shrink-0">
+              <i class="fa-solid fa-cash-register"></i>
+            </div>
+            <div>
+              <span class="block font-bold text-sm text-emerald-950">Login Kasir (Pegawai)</span>
+              <span class="block text-[11px] text-emerald-700 font-medium leading-tight mt-0.5">Buka loket transaksi & rekap tutup shift</span>
+            </div>
+          </div>
+          <i class="fa-solid fa-chevron-right text-emerald-400 group-hover:translate-x-1 transition text-xs shrink-0"></i>
+        </button>
+      </div>
+
+      <div class="pt-2 border-t border-slate-100 flex justify-end">
+        <button type="button" onclick="app.closeLoginChoiceModal()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold rounded-lg text-xs transition">Batal</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1. PIN MODAL (PEMILIK & ADMIN AUTHENTICATION) -->
+  <div id="pinModal" class="modal-overlay hidden">
+    <div class="modal-card max-w-sm w-full p-6 text-center">
+      <div id="pinModalIconBox" class="w-12 h-12 bg-purple-100 text-purple-700 rounded-2xl flex items-center justify-center mx-auto mb-3 shadow-inner">
+        <i id="pinModalIcon" class="fa-solid fa-crown text-xl"></i>
+      </div>
+      <h3 id="pinModalTitle" class="font-bold text-base text-slate-900">Login Pemilik Toko</h3>
+      <p id="pinModalSubtitle" class="text-xs text-slate-500 mt-1 mb-4">Pilih nama akun dan masukkan PIN untuk mengakses sistem.</p>
+
+      <form onsubmit="app.verifyPin(event)" class="space-y-3.5 text-left text-xs">
+        <div>
+          <label id="pinModalSelectLabel" class="block font-semibold text-slate-700 mb-1">Pilih Akun Pemilik:</label>
+          <select id="adminSelect" required onchange="if(this.value) document.getElementById('inputPinField').focus()" class="w-full px-3 py-2 border border-slate-200 rounded-lg font-bold text-slate-800 bg-white">
+            <!-- Injected by JS (Dewa Ayu, Dode Eka atau Daftar Admin) -->
+          </select>
+        </div>
+
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">PIN Keamanan:</label>
+          <input type="password" id="inputPinField" maxlength="6" autofocus placeholder="****" class="w-full text-center tracking-widest text-2xl font-bold py-2 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+          <div id="pinErrorMsg" class="hidden text-xs text-rose-500 font-semibold mt-1">PIN yang Anda masukkan salah!</div>
+        </div>
+
+        <div class="flex gap-2 pt-1">
+          <button type="button" onclick="app.closeRoleModal()" class="flex-1 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl font-semibold text-xs transition">Batal</button>
+          <button type="submit" id="pinModalSubmitBtn" class="flex-1 py-2.5 bg-purple-700 hover:bg-purple-800 text-white rounded-xl font-bold text-xs shadow-md transition">Masuk</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 2. PRODUCT MASTER FORM MODAL (ADD / EDIT MULTI-UNIT) -->
+  <div id="productModal" class="modal-overlay hidden">
+    <div class="modal-card max-w-2xl w-full p-6 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <div>
+          <h3 id="productModalTitle" class="font-bold text-base text-slate-900">Tambah Produk Baru</h3>
+          <p class="text-xs text-slate-500">Mendukung harga bertingkat: eceran dan grosir</p>
+        </div>
+        <button onclick="app.closeProductModal()" class="text-slate-400 hover:text-slate-600 text-lg">&times;</button>
+      </div>
+
+      <form onsubmit="app.saveProduct(event)" class="space-y-4 mt-4 text-xs">
+        <input type="hidden" id="prodEditId">
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Nama Produk / Barang *</label>
+            <input type="text" id="prodName" required placeholder="Contoh: Rokok Sampoerna Mild" class="w-full px-3 py-2 border border-slate-200 rounded-lg">
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Kategori</label>
+            <select id="prodCategory" class="w-full px-3 py-2 border border-slate-200 rounded-lg">
+              <option value="Rokok">Rokok</option>
+              <option value="Sembako">Sembako</option>
+              <option value="Minuman">Minuman</option>
+              <option value="Lainnya">Lainnya</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Satuan Dasar Terkecil *</label>
+            <input type="text" id="prodBaseUnit" required placeholder="Contoh: Batang, Butir, Gram, Pcs" class="w-full px-3 py-2 border border-slate-200 rounded-lg">
+            <p class="text-[10px] text-slate-400 mt-0.5">Satuan paling kecil untuk acuan stok (misal: Batang)</p>
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Stok Saat Ini (Satuan Terkecil) *</label>
+            <input type="number" id="prodStock" required min="0" placeholder="Contoh: 1600" class="w-full px-3 py-2 border border-slate-200 rounded-lg font-bold">
+            <p class="text-[10px] text-slate-400 mt-0.5">Misal 1 Bal rokok isi 10 slop x 10 bks x 16 batang = 1600 batang</p>
+          </div>
+        </div>
+
+        <!-- Multi-Unit Hierarchy Builder -->
+        <div class="border border-slate-200 rounded-xl p-4 bg-slate-50 space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="font-bold text-slate-800">Daftar Satuan Jual & Harga (Ecer & Grosir)</span>
+              <p class="text-[11px] text-slate-500">Tentukan harga jual dan modal (HPP) untuk setiap satuan (Batang, Bungkus, Slop, Bal, dll)</p>
+            </div>
+            <button type="button" onclick="app.addUnitRow()" class="px-2.5 py-1 bg-white border border-slate-200 hover:bg-slate-100 text-indigo-600 rounded-lg font-semibold text-[11px]">
+              <i class="fa-solid fa-plus mr-1"></i>Tambah Satuan
+            </button>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead class="text-slate-500 border-b border-slate-200 text-[11px]">
+                <tr>
+                  <th class="pb-1.5">Nama Satuan</th>
+                  <th class="pb-1.5">Isi (Multiplier)</th>
+                  <th class="pb-1.5">Harga Jual (Rp)</th>
+                  <th class="pb-1.5">Modal / HPP (Rp)</th>
+                  <th class="pb-1.5 w-8"></th>
+                </tr>
+              </thead>
+              <tbody id="unitRowsContainer" class="divide-y divide-slate-200">
+                <!-- Injected rows by app.addUnitRow() -->
+              </tbody>
+            </table>
+          </div>
+          <p class="text-[10px] text-slate-400 italic">Contoh rokok: Batang (isi 1, Jual 2.500, Modal 1.800) | Bungkus (isi 16, Jual 35.000, Modal 28.000) | Bal (isi 1600, Jual 3.350.000, Modal 2.700.000)</p>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="app.closeProductModal()" class="px-4 py-2 bg-slate-100 text-slate-700 font-semibold rounded-lg">Batal</button>
+          <button type="submit" class="px-5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-lg shadow-sm">Simpan Produk</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 3. MODAL UBAH / PENYESUAIAN STOK MANUAL (ADMIN ONLY) -->
+  <div id="stockAdjustModal" class="modal-overlay hidden">
+    <div class="modal-card max-w-md w-full p-6">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <div>
+          <h3 class="font-bold text-base text-slate-900">Penyesuaian Stok Manual</h3>
+          <p id="stockAdjustProductName" class="text-xs text-indigo-600 font-semibold mt-0.5">Nama Produk</p>
+        </div>
+        <button onclick="app.closeStockAdjustModal()" class="text-slate-400 hover:text-slate-600 text-lg">&times;</button>
+      </div>
+
+      <form onsubmit="app.saveStockAdjustment(event)" class="space-y-4 mt-4 text-xs">
+        <input type="hidden" id="stockAdjustProdId">
+
+        <!-- Current Stock Info -->
+        <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-1">
+          <div class="flex justify-between text-slate-500 text-[11px]">
+            <span>Stok Saat Ini:</span>
+            <span id="stockAdjustCurrentBase" class="font-bold text-slate-800">3.200 Batang</span>
+          </div>
+          <div class="flex justify-between text-slate-500 text-[11px]">
+            <span>Pecahan:</span>
+            <span id="stockAdjustCurrentBreakdown" class="font-semibold text-indigo-600">2 Bal</span>
+          </div>
+        </div>
+
+        <!-- Action Type: Tambah Masuk (Kulakan) / Kurang / Set Fisik -->
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1.5">Jenis Penyesuaian:</label>
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" onclick="app.setStockAdjustType('add')" id="stockTypeBtn-add" class="py-2 text-center rounded-lg border font-bold text-xs bg-indigo-50 border-indigo-500 text-indigo-700 transition">
+              <i class="fa-solid fa-plus mr-1"></i>Tambah
+            </button>
+            <button type="button" onclick="app.setStockAdjustType('subtract')" id="stockTypeBtn-subtract" class="py-2 text-center rounded-lg border font-bold text-xs bg-slate-50 border-slate-200 text-slate-600 transition">
+              <i class="fa-solid fa-minus mr-1"></i>Kurangi
+            </button>
+            <button type="button" onclick="app.setStockAdjustType('set')" id="stockTypeBtn-set" class="py-2 text-center rounded-lg border font-bold text-xs bg-slate-50 border-slate-200 text-slate-600 transition">
+              <i class="fa-solid fa-pen mr-1"></i>Set Fisik
+            </button>
+          </div>
+        </div>
+
+        <!-- Input for Add / Subtract with Unit Selector (e.g. Masuk 2 Bal) -->
+        <div id="stockAdjustInputGroup" class="space-y-3">
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label id="stockAdjustAmountLabel" class="block font-semibold text-slate-700 mb-1">Jumlah Masuk</label>
+              <input type="number" id="stockAdjustAmount" min="0" step="any" required placeholder="0" oninput="app.calcStockAdjustPreview()" class="w-full px-3 py-2 border border-slate-200 rounded-lg font-bold text-sm">
+            </div>
+            <div id="stockAdjustUnitContainer">
+              <label class="block font-semibold text-slate-700 mb-1">Satuan</label>
+              <select id="stockAdjustUnitSelect" onchange="app.calcStockAdjustPreview()" class="w-full px-3 py-2 border border-slate-200 rounded-lg font-semibold text-xs bg-white">
+                <!-- Injected based on product units -->
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Preview Result -->
+        <div class="bg-indigo-50/70 p-3 rounded-xl border border-indigo-100 flex items-center justify-between text-xs">
+          <span class="text-indigo-900 font-medium">Hasil Stok Baru:</span>
+          <span id="stockAdjustPreviewResult" class="font-bold text-indigo-700 text-sm">3.200 Batang</span>
+        </div>
+
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Catatan (Opsional)</label>
+          <input type="text" id="stockAdjustNotes" placeholder="Contoh: Kulakan baru dari agen / Opname bulanan" class="w-full px-3 py-2 border border-slate-200 rounded-lg">
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="app.closeStockAdjustModal()" class="px-4 py-2 bg-slate-100 text-slate-700 font-semibold rounded-lg">Batal</button>
+          <button type="submit" class="px-5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-lg shadow-sm">Simpan Stok</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 4. MODAL BATALKAN TRANSAKSI (BATALKAN ATAU TAMBAH BARANG DI KASIR) -->
+  <div id="cancelTxModal" class="modal-overlay hidden">
+    <div class="modal-card max-w-md w-full p-6 text-slate-800">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center shadow-xs">
+            <i class="fa-solid fa-ban text-sm"></i>
+          </div>
+          <div>
+            <h3 class="font-bold text-base text-slate-900 leading-tight">Batalkan Transaksi</h3>
+            <p id="cancelModalInvoiceNo" class="text-xs font-mono font-bold text-indigo-600">INV-XXXXX</p>
+          </div>
+        </div>
+        <button onclick="app.closeCancelModal()" class="text-slate-400 hover:text-slate-600 text-lg">&times;</button>
+      </div>
+
+      <div class="py-4 space-y-3.5 text-xs">
+        <!-- Transaction Detail Summary -->
+        <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-2">
+          <div class="flex justify-between font-bold text-sm text-slate-900 border-b border-slate-200 pb-1.5">
+            <span>Total Belanja:</span>
+            <span id="cancelModalTotal" class="text-indigo-600 font-black">Rp 0</span>
+          </div>
+          <div>
+            <span class="text-slate-500 font-semibold text-[11px]">Rincian Barang Terjual:</span>
+            <div id="cancelModalItems" class="mt-1 space-y-1 text-[11px] text-slate-700 max-h-32 overflow-y-auto pr-1 font-medium">
+              <!-- Item list injected -->
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-amber-50 text-amber-800 p-3 rounded-xl border border-amber-200 text-[11px] flex gap-2">
+          <i class="fa-solid fa-circle-info text-amber-600 mt-0.5 text-xs shrink-0"></i>
+          <div>
+            <b>Informasi Stok:</b> Seluruh barang di atas akan otomatis <b>dikembalikan ke stok toko</b> jika transaksi ini dibatalkan.
+          </div>
+        </div>
+
+        <p class="font-semibold text-slate-700 text-xs">Pilih tindakan yang diinginkan:</p>
+
+        <!-- Two Action Buttons -->
+        <div class="space-y-2 pt-1">
+          <!-- Button 1: Batalkan & Muat Kembali ke Keranjang Kasir (Untuk Tambah Barang) -->
+          <button onclick="app.confirmCancelTransaction('reload_to_cart')" class="w-full py-3 px-4 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow-md shadow-indigo-100 flex items-center justify-between transition group">
+            <div class="flex items-center gap-2.5 text-left">
+              <i class="fa-solid fa-cart-arrow-down text-base text-indigo-200 group-hover:scale-110 transition"></i>
+              <div>
+                <span class="block text-xs font-bold">Batalkan & Tambah Barang di Kasir</span>
+                <span class="block text-[10px] text-indigo-200 font-normal">Kembalikan stok & masukkan barang ini lagi ke kasir</span>
+              </div>
+            </div>
+            <i class="fa-solid fa-arrow-right text-xs"></i>
+          </button>
+
+          <!-- Button 2: Batalkan Saja (Hapus Transaksi) -->
+          <button onclick="app.confirmCancelTransaction('cancel_only')" class="w-full py-2.5 px-4 bg-white hover:bg-rose-50 text-rose-600 border border-rose-200 font-bold rounded-xl flex items-center justify-between transition">
+            <div class="flex items-center gap-2.5 text-left">
+              <i class="fa-solid fa-trash-can text-rose-500"></i>
+              <div>
+                <span class="block text-xs">Batalkan Saja (Pelanggan Batal Beli)</span>
+                <span class="block text-[10px] text-slate-500 font-normal">Kembalikan stok & hapus dari riwayat transaksi</span>
+              </div>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <div class="pt-2 border-t border-slate-100 flex justify-end">
+        <button onclick="app.closeCancelModal()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold rounded-lg text-xs transition">Tutup / Jangan Batalkan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. MODAL LOGIN PEGAWAI / KASIR (USER ID & PIN) -->
+  <div id="employeeLoginModal" class="modal-overlay hidden">
+    <div class="modal-card max-w-md w-full p-6 text-slate-800">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center shadow-xs">
+            <i class="fa-solid fa-user-lock text-lg"></i>
+          </div>
+          <div>
+            <h3 class="font-bold text-base text-slate-900 leading-tight">Login Petugas Kasir</h3>
+            <p class="text-xs text-slate-500">Pilih User ID yang dibuat oleh Admin & masukkan PIN</p>
+          </div>
+        </div>
+        <button onclick="app.closeEmployeeLoginModal()" class="text-slate-400 hover:text-slate-600 text-lg">&times;</button>
+      </div>
+
+      <form onsubmit="app.processEmployeeLogin(event)" class="py-4 space-y-3.5 text-xs">
+        <!-- Pilihan Nama / User ID Pegawai -->
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Pilih Nama Pegawai:</label>
+          <select id="empLoginSelect" required onchange="app.onEmpLoginSelectChange()" class="w-full px-3 py-2 border border-slate-200 rounded-lg font-semibold text-slate-800 bg-white">
+            <!-- Injected by JS -->
+          </select>
+          <input type="text" id="empLoginCustomUserId" placeholder="Atau ketik User ID..." class="hidden mt-1.5 w-full px-3 py-2 border border-slate-200 rounded-lg font-mono text-xs">
+        </div>
+
+        <!-- PIN Pegawai -->
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">PIN Login Pegawai:</label>
+          <input type="password" id="empLoginPin" maxlength="6" required placeholder="Masukkan 4-6 digit PIN" class="w-full text-center tracking-widest text-lg font-bold py-2 bg-slate-50 border border-slate-200 rounded-lg focus:bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+          <div id="empLoginErrorMsg" class="hidden text-xs text-rose-500 font-medium mt-1">User ID atau PIN salah!</div>
+        </div>
+
+        <!-- Nomor Kasir / Loket & Shift Kerja -->
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Nomor / Loket Kasir: *</label>
+            <select id="empLoginCashierNo" required class="w-full px-3 py-2 border border-slate-200 rounded-lg font-semibold text-slate-800 bg-white">
+              <option value="" disabled selected>-- Pilih Nomor Kasir --</option>
+              <option value="Kasir 1">Kasir 1</option>
+              <option value="Kasir Mobile (HP)">Kasir Mobile (HP)</option>
+            </select>
+          </div>
+
+          <!-- Shift Kerja -->
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Shift Kerja: *</label>
+            <select id="empLoginShift" required class="w-full px-3 py-2 border border-slate-200 rounded-lg font-semibold text-slate-800 bg-white">
+              <option value="" disabled selected>-- Pilih Shift --</option>
+              <option value="Shift 1 (Pagi)">Shift 1 (Pagi)</option>
+              <option value="Shift 2 (Siang/Sore)">Shift 2 (Siang/Sore)</option>
+              <option value="Shift 3 (Malam)">Shift 3 (Malam)</option>
+              <option value="Non-Shift (Full Day)">Non-Shift (Full Day)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flex gap-2 pt-2">
+          <button type="button" onclick="app.closeEmployeeLoginModal()" class="flex-1 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold rounded-xl transition">Batal</button>
+          <button type="submit" class="flex-1 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow-md transition">Masuk Kasir</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 5B. MODAL TAMBAH & EDIT PEGAWAI (ADMIN ONLY) -->
+  <div id="employeeModal" class="modal-overlay hidden">
+    <div class="modal-card max-w-md w-full p-6 text-slate-800">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <div>
+          <h3 id="employeeModalTitle" class="font-bold text-base text-slate-900 leading-tight">Tambah Pegawai Baru</h3>
+          <p class="text-xs text-slate-500">Buat User ID dan PIN untuk akses kasir</p>
+        </div>
+        <button onclick="app.closeEmployeeModal()" class="text-slate-400 hover:text-slate-600 text-lg">&times;</button>
+      </div>
+
+      <form onsubmit="app.saveEmployee(event)" class="py-4 space-y-3.5 text-xs">
+        <input type="hidden" id="empEditOriginalId">
+
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">User ID Pegawai (Login ID) *</label>
+          <input type="text" id="empUserIdInput" required placeholder="Contoh: kasir1 / budi01" class="w-full px-3 py-2 border border-slate-200 rounded-lg font-mono font-bold text-indigo-700 uppercase">
+          <p class="text-[10px] text-slate-400 mt-0.5">Digunakan pegawai saat login kasir (tanpa spasi)</p>
+        </div>
+
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Nama Lengkap Pegawai *</label>
+          <input type="text" id="empFullNameInput" required placeholder="Contoh: Budi Santoso" class="w-full px-3 py-2 border border-slate-200 rounded-lg font-semibold text-slate-800">
+        </div>
+
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">PIN Login (4-6 Digit Angka) *</label>
+          <input type="text" id="empPinInput" maxlength="6" required placeholder="Contoh: 1111" class="w-full px-3 py-2 border border-slate-200 rounded-lg font-mono font-bold text-slate-800">
+          <p class="text-[10px] text-slate-400 mt-0.5">PIN rahasia pegawai untuk membuka loket kasir</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Peran Akun *</label>
+            <select id="empRoleSelect" onchange="app.onEmpRoleSelectChange()" class="w-full px-3 py-2 border border-slate-200 rounded-lg bg-white font-bold text-indigo-700">
+              <option value="cashier">Kasir (Pegawai)</option>
+              <option value="admin">Admin Toko</option>
+            </select>
+          </div>
+
+          <div id="empDefaultCashierContainer">
+            <label class="block font-semibold text-slate-700 mb-1">Kasir Default</label>
+            <select id="empDefaultCashier" class="w-full px-3 py-2 border border-slate-200 rounded-lg bg-white font-medium">
+              <option value="Kasir 1">Kasir 1</option>
+              <option value="Kasir Mobile (HP)">Kasir Mobile (HP)</option>
+              <option value="Bebas">Bebas / Pilih Saat Login</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Status Akun</label>
+          <select id="empStatusSelect" class="w-full px-3 py-2 border border-slate-200 rounded-lg bg-white font-medium">
+            <option value="active">Aktif (Bisa Login)</option>
+            <option value="inactive">Nonaktif</option>
+          </select>
+        </div>
+
+        <div class="flex gap-2 pt-2">
+          <button type="button" onclick="app.closeEmployeeModal()" class="flex-1 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold rounded-xl transition">Batal</button>
+          <button type="submit" id="empModalSubmitBtn" class="flex-1 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow-md transition">Simpan Akun</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 6. MODAL REKAP TUTUP SHIFT KASIR (CLOSING CASHIER REPORT) -->
+  <div id="shiftReportModal" class="modal-overlay hidden">
+    <div class="modal-card max-w-md w-full p-6 text-slate-800 max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shadow-xs">
+            <i class="fa-solid fa-calculator text-base"></i>
+          </div>
+          <div>
+            <h3 class="font-bold text-base text-slate-900 leading-tight">Rekap Tutup Shift Kasir</h3>
+            <p class="text-xs text-slate-500">Laporan transaksi & penerimaan uang laci kasir</p>
+          </div>
+        </div>
+        <button onclick="app.closeShiftReportModal()" class="text-slate-400 hover:text-slate-600 text-lg">&times;</button>
+      </div>
+
+      <div class="py-3.5 space-y-3.5 text-xs">
+        <!-- Identitas Shift -->
+        <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-1.5">
+          <div class="flex justify-between">
+            <span class="text-slate-500">Loket / No. Kasir:</span>
+            <span id="repCashierNumber" class="font-bold text-slate-900">Kasir 01</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-slate-500">Petugas Pegawai:</span>
+            <span id="repEmployeeName" class="font-bold text-slate-900">Pegawai 1</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-slate-500">Shift Kerja:</span>
+            <span id="repShiftName" class="font-bold text-indigo-600">Shift 1 (Pagi)</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-slate-500">Waktu Buka Shift:</span>
+            <span id="repStartTime" class="font-mono text-slate-700">-</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-slate-500">Waktu Tutup (Saat ini):</span>
+            <span id="repEndTime" class="font-mono text-slate-700">-</span>
+          </div>
+        </div>
+
+        <!-- Highlight Uang Tunai di Laci Kasir -->
+        <div class="bg-emerald-50 border-2 border-emerald-300 p-4 rounded-2xl shadow-sm text-center">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-800">Uang Tunai di Laci Kasir (Cash Fisik)</span>
+          <div id="repCashInDrawer" class="text-2xl font-black text-emerald-700 mt-1">Rp 0</div>
+          <p class="text-[10px] text-emerald-600 mt-0.5">Total uang tunai hasil penjualan yang wajib disetor ke kasir/bos</p>
+        </div>
+
+        <!-- Rincian Finansial Shift -->
+        <div class="bg-white p-3.5 rounded-xl border border-slate-200 space-y-2">
+          <div class="flex justify-between">
+            <span class="text-slate-600">Jumlah Transaksi:</span>
+            <span id="repTxCount" class="font-bold text-slate-800">0 Transaksi</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-slate-600">Total Penjualan Kotor (Subtotal):</span>
+            <span id="repGrossSales" class="font-bold text-slate-800">Rp 0</span>
+          </div>
+          <div class="flex justify-between text-rose-600">
+            <span>Total Potongan Diskon:</span>
+            <span id="repDiscount" class="font-bold">-Rp 0</span>
+          </div>
+          <div class="flex justify-between font-bold text-sm text-slate-900 border-t border-slate-100 pt-1.5">
+            <span>Total Omset Bersih:</span>
+            <span id="repNetSales" class="text-indigo-600">Rp 0</span>
+          </div>
+          
+          <div class="border-t border-slate-100 pt-2 space-y-1 text-[11px]">
+            <div class="font-semibold text-slate-500 mb-1">Rincian Metode Pembayaran:</div>
+            <div class="flex justify-between text-slate-700">
+              <span>• Tunai / Cash:</span>
+              <span id="repPayCash" class="font-bold text-emerald-700">Rp 0</span>
+            </div>
+            <div class="flex justify-between text-slate-700">
+              <span>• Transfer / QRIS:</span>
+              <span id="repPayTransfer" class="font-bold text-indigo-700">Rp 0</span>
+            </div>
+            <div class="flex justify-between text-slate-700">
+              <span>• Hutang / Bon:</span>
+              <span id="repPayCredit" class="font-bold text-amber-700">Rp 0</span>
+            </div>
+          </div>
+
+          <div class="border-t border-slate-100 pt-2 flex justify-between text-[11px] text-slate-600">
+            <span>Estimasi Laba Kotor Shift:</span>
+            <span id="repGrossProfit" class="font-bold text-emerald-600">Rp 0</span>
+          </div>
+        </div>
+
+        <!-- Tombol Aksi Cetak & Pergantian Shift -->
+        <div class="space-y-2 pt-1">
+          <button onclick="app.printShiftReceipt()" class="w-full py-2.5 px-4 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow-md flex items-center justify-center gap-2 transition">
+            <i class="fa-solid fa-print"></i>
+            <span>Cetak Struk Rekap Shift (Thermal)</span>
+          </button>
+          <button onclick="app.startNewShift()" class="w-full py-2.5 px-4 bg-white hover:bg-amber-50 text-amber-800 border border-amber-300 font-bold rounded-xl flex items-center justify-center gap-2 transition" title="Reset jam shift untuk kasir/shift berikutnya">
+            <i class="fa-solid fa-arrows-rotate text-amber-600"></i>
+            <span>Selesai & Mulai Shift Baru</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="pt-2 border-t border-slate-100 flex justify-end">
+        <button onclick="app.closeShiftReportModal()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold rounded-lg text-xs transition">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. STRUK NOTA & CETAK MODAL -->
+  <div id="receiptModal" class="modal-overlay hidden">
+    <div class="modal-card max-w-sm w-full p-5">
+      <div id="receiptPrintArea" class="receipt-paper font-mono text-xs text-slate-800 bg-white p-4 border border-dashed border-slate-300 rounded-lg shadow-sm">
+        <!-- Rendered receipt content -->
+      </div>
+      <div class="flex gap-2 mt-4 print:hidden">
+        <button onclick="app.closeReceiptModal()" class="flex-1 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-semibold">Tutup</button>
+        <button onclick="window.print()" class="flex-1 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-xs font-bold shadow flex items-center justify-center gap-1.5">
+          <i class="fa-solid fa-print"></i>
+          <span>Cetak Nota</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8. MODAL KELOLA LOKET / NOMOR KASIR (ADMIN & PEMILIK) -->
+  <div id="cashierCountersModal" class="modal-overlay hidden">
+    <div class="modal-card max-w-md w-full p-6 text-slate-800">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shadow-xs">
+            <i class="fa-solid fa-cash-register text-base"></i>
+          </div>
+          <div>
+            <h3 class="font-bold text-base text-slate-900 leading-tight">Kelola Loket / Nomor Kasir</h3>
+            <p class="text-xs text-slate-500">Atur jumlah dan nama nomor kasir yang tersedia</p>
+          </div>
+        </div>
+        <button onclick="app.closeCashierCountersModal()" class="text-slate-400 hover:text-slate-600 text-lg">&times;</button>
+      </div>
+
+      <!-- Form Tambah Loket Baru -->
+      <form onsubmit="app.addCashierCounter(event)" class="mt-4 pb-4 border-b border-slate-100">
+        <label class="block text-xs font-bold text-slate-700 mb-1.5">+ Tambah Loket / Nomor Kasir Baru:</label>
+        <div class="flex gap-2">
+          <input type="text" id="newCounterInput" required placeholder="Contoh: Kasir 05 atau Kasir Lantai 2" class="flex-1 px-3 py-2 text-xs border border-slate-200 rounded-xl focus:bg-white focus:ring-2 focus:ring-amber-500 focus:outline-none">
+          <button type="submit" class="px-4 py-2 bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold rounded-xl shadow-xs flex items-center gap-1 transition">
+            <i class="fa-solid fa-plus"></i>
+            <span>Tambah</span>
+          </button>
+        </div>
+      </form>
+
+      <!-- Daftar Loket Kasir Tersedia -->
+      <div class="mt-4">
+        <div class="flex justify-between items-center mb-2">
+          <span class="text-xs font-bold text-slate-700">Daftar Loket Aktif:</span>
+          <span id="counterListCount" class="text-[11px] font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full border border-amber-200">0 Loket</span>
+        </div>
+        <div id="counterListContainer" class="max-h-60 overflow-y-auto space-y-2 pr-1">
+          <!-- Rendered dynamically by JS -->
+        </div>
+      </div>
+
+      <div class="mt-5 pt-3 border-t border-slate-100 flex justify-end">
+        <button type="button" onclick="app.closeCashierCountersModal()" class="px-5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl text-xs transition">
+          Selesai & Tutup
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toastNotification" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-slate-900 text-white text-xs px-4 py-3 rounded-xl shadow-xl flex items-center gap-2 pointer-events-none">
+    <i id="toastIcon" class="fa-solid fa-circle-check text-emerald-400"></i>
+    <span id="toastMessage">Pemberitahuan</span>
+  </div>
+
+  <!-- App Script -->
+  <script src="app.js"></script>
+<!-- dewasite-demo -->
+<style>#dws-badge{position:fixed;left:14px;bottom:14px;z-index:2147483646;display:none;align-items:center;gap:8px;padding:9px 14px 9px 10px;border-radius:999px;background:rgba(12,14,24,.88);color:#fff!important;font:600 13px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;text-decoration:none!important;box-shadow:0 8px 24px rgba(0,0,0,.25);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);letter-spacing:.01em}#dws-badge:hover{background:#4f46e5}#dws-badge b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#6366f1,#22d3ee);font-size:12px}</style>
+<a id="dws-badge" href="../../#portofolio" title="Kembali ke portofolio Dewasite Web Design"><b>D</b>&larr; Portofolio Dewasite</a>
+<script>(function(){try{if(window.self===window.top){document.getElementById('dws-badge').style.display='inline-flex';}}catch(e){}})();</script>
+</body>
+</html>
