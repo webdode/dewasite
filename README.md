@@ -28,7 +28,7 @@ dewasite/
 ## ✏️ Yang perlu Anda sesuaikan
 
 1. **Nomor WhatsApp** — saat ini `6281339545689`. Ganti di `js/main.js` (`WA_NUMBER`) **dan** cari-ganti `6281339545689` / `+62 813-3954-5689` di `index.html` & `llms.txt`.
-2. **Email** — `hello@dewasite.com` (buat dulu via Cloudflare Email Routing, gratis).
+2. **Email** — `ekadewa77@gmail.com`.
 3. **Harga paket** — bagian `<!-- PRICING -->` di `index.html` (Starter 1,5 jt · Bisnis 3,5 jt · Pro 7,5 jt).
 
 ## 🚀 Deploy: GitHub + Cloudflare (direkomendasikan)
