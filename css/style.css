@@ -379,12 +379,11 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
 .preview-actions { display: flex; gap: 10px; align-items: center; flex: 1; justify-content: flex-end; }
 .preview-close { width: 38px; height: 38px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .08); color: #fff; font-size: 1rem; }
 .preview-close:hover { background: rgba(255, 255, 255, .18); }
-.preview-stage { flex: 1; min-height: 0; display: grid; place-items: center; padding: 16px; background: radial-gradient(circle at 50% 0%, #1d2140, #0b0d17 70%); overflow: auto; }
-.preview-frame { position: relative; width: 100%; height: 100%; background: #fff; border-radius: 10px; overflow: hidden; transition: width .45s var(--ease), height .45s var(--ease), border-radius .45s; box-shadow: 0 20px 60px rgba(0, 0, 0, .5); }
-.preview-frame[data-device="tablet"] { width: 820px; max-width: 100%; border-radius: 22px; border: 10px solid #05060c; }
-.preview-frame[data-device="mobile"] { width: 390px; max-width: 100%; height: min(100%, 844px); border-radius: 36px; border: 10px solid #05060c; }
-.preview-frame iframe { width: 100%; height: 100%; border: 0; display: block; background: #fff; }
-.preview-loading { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 14px; color: var(--muted); font-size: .9rem; font-weight: 600; background: #fff; transition: opacity .3s; }
+.preview-stage { flex: 1; min-height: 0; display: grid; place-items: center; padding: 20px; background: radial-gradient(circle at 50% 0%, #1d2140, #0b0d17 70%); overflow: auto; }
+.preview-frame { position: relative; width: min(1160px, 100%); max-height: 100%; background: #0e1020; border-radius: 14px; overflow: hidden; transition: width .35s var(--ease), border-radius .35s; box-shadow: 0 24px 70px rgba(0, 0, 0, .6); display: grid; place-items: center; }
+.preview-frame[data-device="mobile"] { width: min(370px, 100%); border-radius: 36px; border: 10px solid #05060c; }
+.preview-frame img { width: 100%; max-height: calc(92vh - 110px); object-fit: contain; display: block; background: #0e1020; }
+.preview-loading { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 14px; color: var(--muted-dark); font-size: .9rem; font-weight: 600; background: #12152a; transition: opacity .25s; min-height: 240px; }
 .preview-loading span { width: 34px; height: 34px; border-radius: 50%; border: 3px solid #e6e4ff; border-top-color: var(--brand); animation: spin .8s linear infinite; }
 .preview-frame.is-loaded .preview-loading { opacity: 0; pointer-events: none; }
 @keyframes spin { to { transform: rotate(360deg); } }

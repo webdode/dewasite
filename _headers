@@ -13,6 +13,3 @@
 
 /images/*
   Cache-Control: public, max-age=2592000
-
-/portfolio/*
-  X-Robots-Tag: noindex

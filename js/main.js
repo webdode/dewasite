@@ -104,28 +104,42 @@
     });
   });
 
-  // ====== Modal pratinjau langsung ======
+  // ====== Modal pratinjau tampilan (desktop / ponsel) ======
   var modal = $('#preview');
   var frameWrap = $('#previewFrame');
-  var iframe = $('#previewIframe');
+  var previewImg = $('#previewImg');
   var titleEl = $('#previewTitle');
   var openLink = $('#previewOpen');
+  var currentSlug = '';
   var lastFocus = null;
 
   var setDevice = function (d) {
     frameWrap.dataset.device = d;
     $$('.preview-devices button').forEach(function (b) { b.classList.toggle('is-active', b.dataset.device === d); });
+    if (!currentSlug) return;
+    var src = 'images/portfolio/' + currentSlug + '-' + d + '.webp';
+    if (previewImg.getAttribute('src') !== src) {
+      frameWrap.classList.remove('is-loaded');
+      previewImg.src = src;
+    }
   };
 
   var openPreview = function (card) {
-    var slug = card.dataset.slug;
-    var url = 'portfolio/' + slug + '/index.html';
+    currentSlug = card.dataset.slug;
+    var title = card.dataset.title || currentSlug;
+    var live = card.dataset.live || '';
     lastFocus = document.activeElement;
-    titleEl.textContent = card.dataset.title || slug;
-    openLink.href = url;
-    frameWrap.classList.remove('is-loaded');
-    iframe.src = url;
+    titleEl.textContent = title;
+    previewImg.alt = 'Tampilan website ' + title;
+    if (live) {
+      openLink.href = live;
+      openLink.hidden = false;
+    } else {
+      openLink.href = '#';
+      openLink.hidden = true;
+    }
     setDevice(window.innerWidth < 700 ? 'mobile' : 'desktop');
+    if (previewImg.complete && previewImg.naturalWidth) frameWrap.classList.add('is-loaded');
     modal.hidden = false;
     document.body.classList.add('no-scroll');
     $('.preview-close', modal).focus();
@@ -134,12 +148,12 @@
   var closePreview = function () {
     modal.hidden = true;
     document.body.classList.remove('no-scroll');
-    iframe.src = 'about:blank';
+    currentSlug = '';
     if (lastFocus) lastFocus.focus();
   };
 
-  iframe.addEventListener('load', function () {
-    if (iframe.src !== 'about:blank') frameWrap.classList.add('is-loaded');
+  previewImg.addEventListener('load', function () {
+    frameWrap.classList.add('is-loaded');
   });
 
   $$('[data-preview]').forEach(function (el) {
