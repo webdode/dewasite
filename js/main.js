@@ -3,8 +3,9 @@
   'use strict';
 
   // ====== KONFIGURASI ======
-  // Ganti nomor WhatsApp di sini (format internasional tanpa + dan spasi).
+  // Ganti nomor WhatsApp & email di sini (format internasional tanpa + dan spasi).
   var WA_NUMBER = '6281339545689';
+  var EMAIL_ADDRESS = 'ekadewa77@gmail.com';
 
   var doc = document.documentElement;
   doc.classList.add('js');
@@ -175,31 +176,64 @@
     }
   });
 
-  // ====== Form kontak -> WhatsApp ======
+  // ====== Form kontak -> WhatsApp & Email ======
   var form = $('#contactForm');
+  var emailBtn = $('#sendEmailBtn');
   if (form) {
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
+    var getFormData = function () {
       var nama = form.nama.value.trim();
       if (!nama) {
         form.nama.classList.add('is-invalid');
         form.nama.focus();
-        return;
+        return null;
       }
       form.nama.classList.remove('is-invalid');
-      var paket = (form.querySelector('input[name="paket"]:checked') || {}).value || '-';
+      return {
+        nama: nama,
+        bisnis: form.bisnis.value.trim() || '-',
+        jenis: form.jenis.value,
+        paket: (form.querySelector('input[name="paket"]:checked') || {}).value || '-',
+        pesan: form.pesan.value.trim()
+      };
+    };
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var d = getFormData();
+      if (!d) return;
       var lines = [
         'Halo Dewasite Web Design! 👋',
         '',
-        '*Nama:* ' + nama,
-        '*Bisnis:* ' + (form.bisnis.value.trim() || '-'),
-        '*Jenis website:* ' + form.jenis.value,
-        '*Paket:* ' + paket
+        '*Nama:* ' + d.nama,
+        '*Bisnis:* ' + d.bisnis,
+        '*Jenis website:* ' + d.jenis,
+        '*Paket:* ' + d.paket
       ];
-      var pesan = form.pesan.value.trim();
-      if (pesan) lines.push('', '*Pesan:*', pesan);
+      if (d.pesan) lines.push('', '*Pesan:*', d.pesan);
       window.open('https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
     });
+
+    if (emailBtn) {
+      emailBtn.addEventListener('click', function () {
+        var d = getFormData();
+        if (!d) return;
+        var subject = 'Permintaan Pembuatan Website — ' + d.nama + (d.bisnis !== '-' ? ' (' + d.bisnis + ')' : '');
+        var lines = [
+          'Halo Tim Dewasite Web Design,',
+          '',
+          'Saya ingin berkonsultasi mengenai pembuatan website dengan rincian berikut:',
+          '',
+          '• Nama: ' + d.nama,
+          '• Nama Bisnis: ' + d.bisnis,
+          '• Jenis Website: ' + d.jenis,
+          '• Paket yang Diminati: ' + d.paket
+        ];
+        if (d.pesan) lines.push('', 'Pesan / Kebutuhan:', d.pesan);
+        lines.push('', 'Terima kasih,', d.nama);
+        window.location.href = 'mailto:' + EMAIL_ADDRESS + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n'));
+      });
+    }
+
     form.nama.addEventListener('input', function () { form.nama.classList.remove('is-invalid'); });
   }
 })();

@@ -339,6 +339,11 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
 .field-chips input { position: absolute; opacity: 0; pointer-events: none; }
 .field-chips label:has(input:checked) { border-color: var(--brand); background: #f1efff; color: var(--brand-deep); }
 .field-chips label:has(input:focus-visible) { box-shadow: 0 0 0 3px rgba(109, 94, 252, .35); }
+.form-actions { display: grid; gap: 10px; }
+.form-actions .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; }
+.form-actions .btn svg { width: 1.15em; height: 1.15em; flex: none; }
+.btn-email { --bg: var(--ink); --fg: #fff; --bd: var(--ink); }
+.btn-email:hover { --bg: #1e2240; --bd: #1e2240; }
 .form-note { text-align: center; color: var(--muted); font-size: .8rem; }
 
 /* ---------- Footer ---------- */
