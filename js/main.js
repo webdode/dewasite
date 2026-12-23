@@ -89,21 +89,34 @@
   // ====== Filter portofolio ======
   var filters = $$('.filter');
   var cards = $$('.work-card');
-  filters.forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var f = btn.dataset.filter;
-      filters.forEach(function (b) {
-        var on = b === btn;
-        b.classList.toggle('is-active', on);
-        b.setAttribute('aria-selected', String(on));
-      });
-      cards.forEach(function (c) {
-        var show = c.dataset.cat === 'cta' ? f === 'all' : (f === 'all' || c.dataset.cat === f);
-        c.classList.toggle('is-hidden', !show);
-        if (show) c.classList.add('is-in');
-      });
+  var applyFilter = function (f) {
+    filters.forEach(function (b) {
+      var on = b.dataset.filter === f;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-selected', String(on));
     });
+    var visibleRegular = 0;
+    cards.forEach(function (c) {
+      if (c.dataset.cat === 'cta') return;
+      var show = f === 'all' || c.dataset.cat === f;
+      c.classList.toggle('is-hidden', !show);
+      if (show) {
+        c.classList.add('is-in');
+        if (!c.classList.contains('work-featured')) visibleRegular++;
+      }
+    });
+    cards.forEach(function (c) {
+      if (c.dataset.cat !== 'cta') return;
+      var showCta = visibleRegular % 2 === 1;
+      c.classList.toggle('is-hidden', !showCta);
+      if (showCta) c.classList.add('is-in');
+    });
+  };
+  filters.forEach(function (btn) {
+    btn.addEventListener('click', function () { applyFilter(btn.dataset.filter); });
   });
+  var initialFilter = ($('.filter.is-active') || filters[0]);
+  if (initialFilter) applyFilter(initialFilter.dataset.filter);
 
   // ====== Modal pratinjau tampilan (desktop / ponsel) ======
   var modal = $('#preview');
