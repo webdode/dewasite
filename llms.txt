@@ -2,7 +2,8 @@
 
 > Jasa pembuatan website profesional berbasis di Bali, Indonesia. Membuat website cepat, mobile-friendly, SEO-ready, dan bilingual (Inggris–Indonesia) untuk usaha tour & aktivitas, homestay, kafe, galeri seni, serta aplikasi web bisnis yang terhubung ke WhatsApp dan Google Sheets.
 
-- Website: https://www.dewasite.com/
+- Website (ID): https://www.dewasite.com/
+- Website (EN): https://www.dewasite.com/en/
 - WhatsApp: +62 813-3954-5689
 - Email: ekadewa77@gmail.com
 - Area layanan: Bali dan seluruh Indonesia

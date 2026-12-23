@@ -105,6 +105,11 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
 .main-nav a:hover, .main-nav a.is-active { opacity: 1; background: rgba(255, 255, 255, .09); }
 .nav-cta-mobile { display: none; }
 .header-cta svg { width: 1.2em; height: 1.2em; }
+.lang-switch { display: inline-flex; align-items: center; gap: 2px; padding: 3px; border-radius: 999px; background: rgba(255, 255, 255, .08); border: 1px solid var(--line-dark); font-size: .78rem; font-weight: 700; letter-spacing: .04em; flex: none; }
+.lang-switch a, .lang-switch span { padding: 5px 10px; border-radius: 999px; line-height: 1; transition: background .2s, color .2s; }
+.lang-switch a { color: #b9bed3; }
+.lang-switch a:hover { color: #fff; background: rgba(255, 255, 255, .08); }
+.lang-switch .is-active { background: #fff; color: var(--ink); }
 .nav-toggle { display: none; width: 44px; height: 44px; border: 0; background: rgba(255, 255, 255, .08); border-radius: 12px; position: relative; }
 .nav-toggle span { position: absolute; left: 12px; right: 12px; height: 2px; background: #fff; border-radius: 2px; transition: transform .3s var(--ease), top .3s var(--ease); }
 .nav-toggle span:first-child { top: 17px; }
@@ -419,11 +424,13 @@ body.no-scroll { overflow: hidden; }
   .work-featured h3 { font-size: 1.6rem; }
 }
 @media (max-width: 900px) {
+  .header-inner { gap: 12px; }
   .main-nav { position: fixed; inset: 0 0 auto; top: 0; padding: calc(var(--header-h) + 12px) 20px 24px; flex-direction: column; gap: 2px; background: rgba(11, 13, 23, .97); backdrop-filter: blur(14px); transform: translateY(-105%); transition: transform .45s var(--ease); z-index: -1; box-shadow: 0 30px 60px rgba(0, 0, 0, .4); }
   .main-nav a { font-size: 1.1rem; padding: 14px 16px; border-radius: 12px; }
   .nav-open .main-nav { transform: none; }
   .nav-cta-mobile { display: block; }
-  .nav-toggle { display: block; margin-left: auto; }
+  .lang-switch { margin-left: auto; }
+  .nav-toggle { display: block; }
   .header-cta { display: none; }
   .portfolio-grid { grid-template-columns: 1fr; }
   .footer-inner { grid-template-columns: 1fr; gap: 40px; }

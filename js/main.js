@@ -9,9 +9,20 @@
 
   var doc = document.documentElement;
   doc.classList.add('js');
+  var isEn = (doc.lang || '').toLowerCase().indexOf('en') === 0;
+  var basePath = doc.dataset.base || '';
 
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
+
+  // Bantu link ganti bahasa tetap bekerja saat dibuka langsung lewat file://
+  if (window.location.protocol === 'file:') {
+    $$('.lang-switch a, a[hreflang]').forEach(function (a) {
+      var h = a.getAttribute('href');
+      if (h === 'en/') a.setAttribute('href', 'en/index.html');
+      else if (h === '../') a.setAttribute('href', '../index.html');
+    });
+  }
 
   // Sinkronkan semua link WhatsApp dengan WA_NUMBER
   $$('a[data-wa]').forEach(function (a) {
@@ -31,7 +42,7 @@
   var setNav = function (open) {
     document.body.classList.toggle('nav-open', open);
     toggle.setAttribute('aria-expanded', String(open));
-    toggle.setAttribute('aria-label', open ? 'Tutup menu' : 'Buka menu');
+    toggle.setAttribute('aria-label', isEn ? (open ? 'Close menu' : 'Open menu') : (open ? 'Tutup menu' : 'Buka menu'));
   };
   toggle.addEventListener('click', function () { setNav(!document.body.classList.contains('nav-open')); });
   $$('#mainNav a').forEach(function (a) { a.addEventListener('click', function () { setNav(false); }); });
@@ -131,7 +142,7 @@
     frameWrap.dataset.device = d;
     $$('.preview-devices button').forEach(function (b) { b.classList.toggle('is-active', b.dataset.device === d); });
     if (!currentSlug) return;
-    var src = 'images/portfolio/' + currentSlug + '-' + d + '.webp';
+    var src = basePath + 'images/portfolio/' + currentSlug + '-' + d + '.webp';
     if (previewImg.getAttribute('src') !== src) {
       frameWrap.classList.remove('is-loaded');
       previewImg.src = src;
@@ -144,7 +155,7 @@
     var live = card.dataset.live || '';
     lastFocus = document.activeElement;
     titleEl.textContent = title;
-    previewImg.alt = 'Tampilan website ' + title;
+    previewImg.alt = (isEn ? 'Website preview — ' : 'Tampilan website ') + title;
     if (live) {
       openLink.href = live;
       openLink.hidden = false;
@@ -214,7 +225,14 @@
       e.preventDefault();
       var d = getFormData();
       if (!d) return;
-      var lines = [
+      var lines = isEn ? [
+        'Hello Dewasite Web Design! 👋',
+        '',
+        '*Name:* ' + d.nama,
+        '*Business:* ' + d.bisnis,
+        '*Website type:* ' + d.jenis,
+        '*Package:* ' + d.paket
+      ] : [
         'Halo Dewasite Web Design! 👋',
         '',
         '*Nama:* ' + d.nama,
@@ -222,7 +240,7 @@
         '*Jenis website:* ' + d.jenis,
         '*Paket:* ' + d.paket
       ];
-      if (d.pesan) lines.push('', '*Pesan:*', d.pesan);
+      if (d.pesan) lines.push('', isEn ? '*Message:*' : '*Pesan:*', d.pesan);
       window.open('https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
     });
 
@@ -230,8 +248,17 @@
       emailBtn.addEventListener('click', function () {
         var d = getFormData();
         if (!d) return;
-        var subject = 'Permintaan Pembuatan Website — ' + d.nama + (d.bisnis !== '-' ? ' (' + d.bisnis + ')' : '');
-        var lines = [
+        var subject = (isEn ? 'Website Design Inquiry — ' : 'Permintaan Pembuatan Website — ') + d.nama + (d.bisnis !== '-' ? ' (' + d.bisnis + ')' : '');
+        var lines = isEn ? [
+          'Hello Dewasite Web Design Team,',
+          '',
+          'I would like to inquire about building a website with the following details:',
+          '',
+          '• Name: ' + d.nama,
+          '• Business Name: ' + d.bisnis,
+          '• Website Type: ' + d.jenis,
+          '• Preferred Package: ' + d.paket
+        ] : [
           'Halo Tim Dewasite Web Design,',
           '',
           'Saya ingin berkonsultasi mengenai pembuatan website dengan rincian berikut:',
@@ -241,8 +268,8 @@
           '• Jenis Website: ' + d.jenis,
           '• Paket yang Diminati: ' + d.paket
         ];
-        if (d.pesan) lines.push('', 'Pesan / Kebutuhan:', d.pesan);
-        lines.push('', 'Terima kasih,', d.nama);
+        if (d.pesan) lines.push('', isEn ? 'Message / Requirements:' : 'Pesan / Kebutuhan:', d.pesan);
+        lines.push('', isEn ? 'Thank you,' : 'Terima kasih,', d.nama);
         window.location.href = 'mailto:' + EMAIL_ADDRESS + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n'));
       });
     }
