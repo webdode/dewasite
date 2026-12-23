@@ -29,7 +29,7 @@
 - [Bali River Adventure](https://www.baliriveradventure.com/): tubing, rafting, ATV, cycling & trekking — booking ke Google Sheets
 - [RTB River Tubing Bali](https://www.rivertubingbali.id/): river tubing Pakerisan — booking WhatsApp
 - [Suteja Wood Art](https://www.sutejawoodart.com/): galeri ukir kayu Bali, Mas Ubud — 16 halaman
-- EKA MAS Home Stay: guest house di Desa Mas, Ubud — bilingual
+- [EKA MAS Home Stay](https://www.ekamashomestay.com/): guest house di Desa Mas, Ubud — bilingual
 - Waffleman Legian: kafe waffle & meja info tur — order & booking ke Google Sheets
 - Aplikasi Kasir Toko Ecer & Grosir: POS offline-first dengan Google Sheets
 - Batlantas – Sistem PO Kaos: pre-order kaos club motor dengan Google Sheets
