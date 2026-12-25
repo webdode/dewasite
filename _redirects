@@ -1,0 +1,7 @@
+# Redirect 301 canonical agar tidak ada duplikat index.html
+/index.html / 301
+/en/index.html /en/ 301
+/en /en/ 301
+/jasa-website-tour-bali /jasa-website-tour-bali/ 301
+/jasa-website-villa-homestay-bali /jasa-website-villa-homestay-bali/ 301
+/harga-pembuatan-website-bali /harga-pembuatan-website-bali/ 301
