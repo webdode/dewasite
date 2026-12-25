@@ -4,7 +4,7 @@
 
   // ====== KONFIGURASI ======
   // Ganti nomor WhatsApp & email di sini (format internasional tanpa + dan spasi).
-  var WA_NUMBER = '6281339545689';
+  var WA_NUMBER = '6285156611770';
   var EMAIL_ADDRESS = 'ekadewa77@gmail.com';
 
   var doc = document.documentElement;

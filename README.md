@@ -24,7 +24,7 @@ dewasite/
 
 ## ✏️ Pengaturan utama
 
-1. **Nomor WhatsApp** — `6281339545689` (diatur di `js/main.js`, `index.html`, dan `llms.txt`).
+1. **Nomor WhatsApp** — `6285156611770` (diatur di `js/main.js`, `index.html`, dan `llms.txt`).
 2. **Email** — `ekadewa77@gmail.com`.
 3. **Harga paket** — bagian `<!-- PRICING -->` di `index.html`.
 

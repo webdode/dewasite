@@ -8,7 +8,7 @@ Semua teks di bawah ini **siap copy-paste** langsung ke dashboard Google Busines
 - **Nama Bisnis:** `Dewasite Web Design` *(jangan ditambah kata kunci spam di nama agar tidak kena suspend Google)*
 - **Alamat:** `Jl. Dukuh Sari, Buruan, Kec. Blahbatuh, Kabupaten Gianyar, Bali 80581`
 - **Website:** `https://www.dewasite.com/`
-- **Telepon / WhatsApp:** `+62 813-3954-5689`
+- **Telepon / WhatsApp:** `+62 851-5661-1770`
 - **Area Layanan (Service Areas):** Gianyar, Ubud, Blahbatuh, Tampaksiring, Tegallalang, Denpasar, Badung, Canggu, Seminyak, Kuta, Sanur, Bali, Indonesia
 - **Jam Operasional:** Senin–Minggu `08:00 – 21:00` *(sesuaikan jika jam Anda berbeda, lalu kabari saya agar di website ikut disamakan)*
 
@@ -79,7 +79,7 @@ Anda boleh memposting pertanyaan + jawaban sendiri langsung di bagian Q&A profil
 3. **T:** Berapa lama proses pengerjaan website?
    **J:** Landing page selesai 3–7 hari kerja, sedangkan website bisnis multi-halaman 2–3 minggu tergantung kesiapan foto dan materi.
 4. **T:** Apakah bisa konsultasi langsung atau online?
-   **J:** Bisa keduanya. Kami berlokasi di Buruan, Blahbatuh, Gianyar, Bali dan melayani konsultasi gratis via WhatsApp di +62 813-3954-5689 untuk seluruh Bali dan Indonesia.
+   **J:** Bisa keduanya. Kami berlokasi di Buruan, Blahbatuh, Gianyar, Bali dan melayani konsultasi gratis via WhatsApp di +62 851-5661-1770 untuk seluruh Bali dan Indonesia.
 5. **T:** Apakah website sudah dioptimasi untuk Google (SEO)?
    **J:** Ya, setiap website sudah memakai gambar WebP super cepat, struktur SEO teknis (schema, sitemap, hreflang), dan kami bantu daftarkan ke Google Search Console.
 
