@@ -10,7 +10,8 @@ Semua teks di bawah ini **siap copy-paste** langsung ke dashboard Google Busines
 - **Website:** `https://www.dewasite.com/`
 - **Telepon / WhatsApp:** `+62 851-5661-1770`
 - **Area Layanan (Service Areas):** Gianyar, Ubud, Blahbatuh, Tampaksiring, Tegallalang, Denpasar, Badung, Canggu, Seminyak, Kuta, Sanur, Bali, Indonesia
-- **Jam Operasional:** Senin–Minggu `08:00 – 21:00` *(sesuaikan jika jam Anda berbeda, lalu kabari saya agar di website ikut disamakan)*
+- **Jam Operasional:** Senin–Sabtu `08:30 – 21:00`, Minggu `08:00 – 21:00` WITA
+- **Link Resmi Google Maps:** `https://maps.google.com/maps?cid=17918722178682292089`
 
 ---
 
