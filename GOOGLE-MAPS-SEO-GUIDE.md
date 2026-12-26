@@ -31,7 +31,10 @@ Semua teks di bawah ini **siap copy-paste** langsung ke dashboard Google Busines
 
 ## 4. Tambahkan ke Menu "Products / Produk" (3 Paket Utama)
 
-Google Maps sangat menyukai profil yang mengisi menu **Products** lengkap dengan foto & harga! Gunakan foto dari folder `images/portfolio/` (misalnya `og-image.webp` atau screenshot portofolio):
+Google Maps hanya menerima foto format **JPG/PNG** (bukan `.webp`). Saya sudah buatkan foto mockup khusus ukuran resmi `1200×900 px` (`.jpg`) di folder lokal `dewasite/foto-google-maps/1-foto-produk/`:
+- Paket Starter → `1-paket-starter.jpg`
+- Paket Bisnis → `2-paket-bisnis.jpg`
+- Paket Pro / Custom → `3-paket-pro-custom.jpg`
 
 1. **Paket Starter — Website Landing Page (Promo Gratis Jasa)**
    - **Harga:** `Rp 0` *(atau tulis `Gratis`)*
@@ -61,10 +64,10 @@ Tambahkan daftar layanan ini satu per satu:
 ---
 
 ## 6. Upload Foto Rutin di Google Maps (Minimal 10 Foto Awal)
-Upload file dari folder `dewasite/images/` ke Google Business Profile:
-- **Logo:** `images/logo.webp`
-- **Foto Sampul (Cover):** `images/og-image.webp`
-- **Foto Hasil Karya (10 foto):** upload gambar-gambar di `images/portfolio/*-desktop.webp` (Gekko Tubing, Nukuwera Cave Tubing, Dewa Bike Tour, Bali River Adventure, RTB, Suteja Wood Art, EKA MAS Home Stay, Waffleman, Kasir App, Batlantas).
+Upload file format **JPG** siap pakai yang sudah saya buatkan di folder lokal `dewasite/foto-google-maps/`:
+- **Logo (`800×800`):** `foto-google-maps/logo-dewasite-800x800.jpg`
+- **Foto Sampul / Cover (`1600×900`):** `foto-google-maps/cover-dewasite-1600x900.jpg`
+- **Foto Hasil Karya (10 foto mockup `1200×900`):** semua file di dalam `foto-google-maps/2-foto-portofolio/` (`01-nukuwera-cave-tubing.jpg` s/d `10-batlantas-preorder.jpg`).
 - *(Tips: tambahkan juga 2–3 foto asli meja kerja / laptop Anda saat mengerjakan desain — Google Maps sangat menyukai foto asli non-stok!)*
 
 ---
