@@ -26,7 +26,7 @@ Semua teks di bawah ini **siap copy-paste** langsung ke dashboard Google Busines
 
 ## 3. Deskripsi Bisnis (Copy-Paste — ~710 karakter, pas batas 750)
 
-> Dewasite Web Design adalah jasa pembuatan website profesional di Gianyar, Bali yang melayani usaha di Ubud, Denpasar, Badung, dan seluruh Indonesia. Kami spesialis membuat website cepat, mobile-friendly, bilingual (Inggris–Indonesia), dan siap tampil di halaman pertama Google untuk bisnis tour & aktivitas (river tubing, cave tubing, rafting, cycling, ATV), villa, homestay, kafe, galeri seni, hingga aplikasi kasir (POS) terhubung WhatsApp & Google Sheets. Tersedia Promo Starter Gratis Jasa dan Paket Bisnis mulai Rp 500 rb dengan perpanjangan ringan sekitar Rp 500 rb/tahun tanpa biaya bulanan. Konsultasi gratis via WhatsApp dan lihat 11 portofolio nyata kami di www.dewasite.com.
+> Dewasite Web Design adalah jasa pembuatan website profesional di Gianyar, Bali yang melayani usaha di Ubud, Denpasar, Badung, dan seluruh Indonesia. Kami spesialis membuat website cepat, mobile-friendly, bilingual (Inggris–Indonesia), dan siap tampil di halaman pertama Google untuk bisnis tour & aktivitas (river tubing, cave tubing, rafting, cycling, ATV), villa, homestay, kafe, galeri seni, hingga aplikasi kasir (POS) terhubung WhatsApp & Google Sheets. Tersedia Promo Starter Gratis Jasa dan Paket Bisnis mulai Rp 500 rb dengan perpanjangan ringan sekitar Rp 500 rb/tahun tanpa biaya bulanan. Konsultasi gratis via WhatsApp dan lihat 10 portofolio nyata kami di www.dewasite.com.
 
 ---
 
@@ -96,7 +96,7 @@ Anda boleh memposting pertanyaan + jawaban sendiri langsung di bagian Q&A profil
 > Mau usaha tour, villa, homestay, kafe, atau toko Anda tampil profesional di Google tanpa biaya bulanan?
 > ✅ Paket Starter: Promo GRATIS JASA pembuatan
 > ✅ Paket Bisnis (Bilingual EN/ID + SEO + Booking WA): Promo Rp 500 rb (normal Rp 3,5 jt)
-> Lihat 11 hasil website asli kami di www.dewasite.com atau chat WhatsApp untuk konsultasi gratis!
+> Lihat 10 hasil website asli kami di www.dewasite.com atau chat WhatsApp untuk konsultasi gratis!
 > *(Tombol: Pelajari Selengkapnya → `https://www.dewasite.com/#harga`)*
 
 **Postingan 2 (Portofolio Baru):**
